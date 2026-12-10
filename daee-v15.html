@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضي</title>
+<style>
+  :root{
+    --bg-color:#000000;
+    --card-bg:#070708;
+    --border-color:#26292e;
+    --accent-color:#ffffff;
+    --muted-text:#8e949c;
+  }
+  *{box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif;}
+  body{margin:0; background:var(--bg-color); color:#fff; padding-bottom:95px;}
+  .screen{display:none; padding:20px; margin:auto;}
+  .screen.active{display:block;}
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,0.03);
+  }
+  h2{color:#fff; margin:5px 0; font-weight:700;}
+  p{color:var(--muted-text); font-size:14px;}
+  input[type=text]{
+    width:100%; padding:12px; border-radius:12px;
+    border:1px solid #2a2d32; background:#000; color:#fff;
+    text-align:center; font-size:15px; outline:none; margin-top:8px;
+  }
+  input[type=text]:focus{border-color:#fff;}
+  .btn-main{
+    width:100%; padding:14px; border:none; border-radius:12px; margin-top:12px;
+    background:#ffffff; color:#000000; font-weight:800; font-size:16px; cursor:pointer;
+  }
+  .btn-outline{
+    padding:12px 18px; border:1px solid #383c43; background:transparent;
+    color:#e0e4ea; border-radius:12px; cursor:pointer; font-size:14px;
+  }
+  .bottom-nav{
+    position:fixed; bottom:0; left:0; right:0; display:flex; gap:6px;
+    padding:10px; background:#000000; border-top:1px solid #1a1c20; z-index:99;
+    margin:auto;
+  }
+  .bottom-nav button{
+    flex:1; padding:10px 4px; border-radius:12px; border:1px solid #2a2d32;
+    background:transparent; color:#b0b6be; cursor:pointer; font-size:13px;
+  }
+  .bottom-nav button.active{background:#ffffff; color:#000000; font-weight:800; border-color:#fff;}
+  .stat-box{
+    background:#0d0e10; border:1px solid #1d1f24; border-radius:12px;
+    padding:12px; display:flex; justify-content:space-between; margin-top:10px;
+    text-align:right; cursor:pointer;
+  }
+  .stat-box b{color:#ffffff;}
+  .student-msg{
+    background:#0c0d10;
+    border:1px solid #22252b;
+    border-radius:14px;
+    padding:14px;
+    margin-top:12px;
+    text-align:right;
+    font-size:13.5px;
+    line-height:1.75;
+    color:#d6dbe2;
+    white-space:pre-line;
+  }
+  .top-bar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 20px; margin:auto;
+  }
+  .menu-btn{font-size:22px; background:none; border:none; color:#fff; cursor:pointer;}
+  .settings-panel{
+    display:none; position:fixed; top:0; right:0; width:275px; height:100%;
+    background:#050506; border-left:1px solid #2a2d32; z-index:200;
+    padding:20px; text-align:right; overflow-y:auto;
+  }
+  .settings-panel.open{display:block;}
+  .settings-panel h3{color:#fff;}
+  .flower-info{
+    background:#0d0e10; border:1px solid #1d1f24;
+    border-radius:12px; padding:12px; margin-top:12px; color:#d5dae0; font-size:14px;
+  }
+  .timer-circle{
+    width:220px; height:220px; border:4px solid #ffffff; border-radius:50%;
+    margin:20px auto; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    box-shadow:0 0 30px rgba(255,255,255,0.08);
+  }
+  .timer-circle b{font-size:48px;}
+
+  .screen, .top-bar, .bottom-nav{ max-width:430px; }
+  @media (min-width:431px) and (max-width:900px){
+    .screen, .top-bar, .bottom-nav{ max-width:680px; }
+    .timer-circle{ width:260px; height:260px; }
+    .timer-circle b{ font-size:58px; }
+  }
+  @media (min-width:901px){
+    .screen, .top-bar, .bottom-nav{ max-width:900px; }
+    .timer-circle{ width:300px; height:300px; }
+    .timer-circle b{ font-size:68px; }
+  }
+  #lakeScreen{ padding:0 !important; max-width:100% !important; }
+  #lakeScreen .card{ border-radius:0; border-left:none; border-right:none; padding-left:0; padding-right:0; }
+  #lakeCanvas{
+    width:100% !important; max-width:100% !important; height:auto !important;
+    aspect-ratio:1/1; display:block; background:#3a3f45;
+    border-top:1px solid #2a2d32; border-bottom:1px solid #2a2d32;
+    cursor:pointer; touch-action:none;
+  }
+  @media (min-width:431px){ #lakeCanvas{ aspect-ratio:16/10; } }
+</style>
+</head>
+<body>
+
+<div class="top-bar"><span>ضي</span><button class="menu-btn" onclick="toggleSettings()">☰</button></div>
+
+<div id="settingsPanel" class="settings-panel">
+  <button onclick="toggleSettings()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+  <h3>الإعدادات</h3>
+
+  <p>حسابك: <b id="settingsName" style="color:#fff;">-</b></p>
+  <p style="font-size:12px;">سمكتك ودقائقك محفوظة.</p>
+  <hr style="border-color:#1e2024;">
+  <p id="timeModeText" style="font-size:13px;"></p>
+  <div id="accountsList"></div>
+</div>
+
+<div id="startScreen" class="screen active">
+  <div class="card">
+    <h2>ضي</h2>
+    <p>كل واحد ليه سمكة في البحيرة</p>
+    <div class="student-msg">عايز أقولك إن إلي عمل هذا التطبيق طالب غالبًا في سنك وكان من دفعة أولى ثانوي 2027، بنى الفكرة وسط ضغط وصعاب صحية وصراع عشان يكمل وهو بيحاول أنه يلتزم ويكمل. متستهونش بنفسك؛ الي بيتجاوز الصعب هيوصل لي مكانة مختلفة عن الشخص العادي، ف متستهونش ب طاقتك أبدًا تحت أي ظرف. ركّز على هدفك، واكتبه، وخلي أسبوعين كاملين كل تركيزك فيهم على أهدافك دي هتلاقي نفسك بتموت نفسك عشان تنجح وفعلاً هتحققه.🤍</div>
+
+    <input type="text" id="nameInput" placeholder="اكتب اليوزر نيم (مثال: @nour_2027)" maxlength="24" autocomplete="username" dir="ltr">
+    <button class="btn-main" type="button" onclick="enterLake()">ادخل البحيرة</button>
+    <p style="font-size:12px; margin-top:12px;">اليوزر نيم هيفضل محفوظ طول الوقت على جهازك ومع سمكتك في البحيرة</p>
+  </div>
+</div>
+
+<div id="home" class="screen">
+  <div class="card">
+    <h2>ضي</h2>
+    <p id="welcomeText">جاهز تبدأ مذاكرة؟</p>
+    <div class="student-msg">عايز أقولك إن إلي عمل هذا التطبيق طالب غالبًا في سنك وكان من دفعة أولى ثانوي 2027، بنى الفكرة وسط ضغط ومشاكل صحية وصراع عشان يكمل وهو بيحاول أنه يلتزم ويكمل. متستهونش بنفسك؛ الي بيتجاوز الصعب هيوصل لي مكانة مختلفة عن الشخص العادي، ف متستهونش ب طاقتك أبدًا تحت أي ظرف. ركّز على هدفك، واكتبه، وخلي أسبوعين كاملين كل تركيزك فيهم على أهدافك دي هتلاقي نفسك بتموت نفسك عشان تنجح وفعلاً هتحققه.🤍</div>
+    <div class="stat-box"><span>سمكنا</span><b id="homeCount">0 سمكة</b></div>
+    <div class="stat-box"><span>سمكتك</span><b id="homeMyNumber">#1</b></div>
+    <div class="stat-box"><span>دراستي</span><b id="homeMinutes">0 دقيقة</b></div>
+    <div class="stat-box"><span>كلنا درسنا</span><b id="homeTotalMinutes">0 دقيقة</b></div>
+    <button class="btn-main" onclick="goToLake()">روح للبحيرة</button>
+    <button class="btn-outline" style="width:100%; margin-top:10px;" onclick="goToTimer()">ابدأ دراسة</button>
+  </div>
+</div>
+
+<div id="timerScreen" class="screen">
+  <div class="card">
+    <h2>المؤقت</h2>
+    <p>جلسة 25 دقيقة</p>
+    <div class="timer-circle"><b id="timerText">25:00</b><span id="timerNameText" style="color:#9aa0a8;">ركّز!</span></div>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button class="btn-outline" onclick="resetTimer()">إعادة ضبط</button>
+      <button class="btn-outline" onclick="pauseTimer()">إيقاف مؤقت</button>
+      <button class="btn-main" style="width:auto; padding:12px 28px; margin-top:0;" onclick="startTimer()">ابدأ</button>
+    </div>
+    <div class="stat-box"><span>درست</span><b id="myMinutesText">0 دقيقة</b></div>
+    <div class="stat-box"><span>خرجت كام مرة</span><b id="distractionText" style="color:#ff8a8a">0 مرة</b></div>
+  </div>
+</div>
+
+<div id="lakeScreen" class="screen">
+  <div class="card">
+    <h2>ضي</h2>
+    <canvas id="lakeCanvas" width="420" height="420"></canvas>
+    <div class="flower-info" id="flowerInfo" style="margin:12px; display:none;"></div>
+    <div class="stat-box" style="margin:12px 12px 0;"><span>معانا:</span><b id="totalFlowers">0 سمكة</b></div>
+    <div class="stat-box" style="margin:12px;"><span>التكبير:</span><b id="zoomText">100%</b></div>
+  </div>
+</div>
+
+<div id="rankScreen" class="screen">
+  <div class="card">
+    <h2>ترتيب السمك</h2>
+    <p>مين ذاكر أكتر؟</p>
+    <div id="rankList"><p>لسه مفيش حد...</p></div>
+  </div>
+</div>
+
+<div class="bottom-nav" id="bottomNav" style="display:none;">
+  <button onclick="show('home',this)" class="active">الرئيسية</button>
+  <button onclick="show('timerScreen',this)">المؤقت</button>
+  <button onclick="show('lakeScreen',this)">البحيرة</button>
+  <button onclick="show('rankScreen',this)">ترتيب السمك</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  update,
+  onValue,
+  remove
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDaJ59LJdsebYAqr1W10cFcKm6m765JPn8",
+  authDomain: "daee-53bc5.firebaseapp.com",
+  databaseURL: "https://daee-53bc5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "daee-53bc5",
+  storageBucket: "daee-53bc5.firebasestorage.app",
+  messagingSenderId: "1065963330396",
+  appId: "1:1065963330396:web:f7edb82135b64005ebbf99",
+  measurementId: "G-P1L9G90RJ3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const lakeFishesRef = ref(db, "daee/lake/fishes");
+const lakeTotalMinutesRef = ref(db, "daee/lake/totalMinutes");
+
+function normalizeUsername(raw){
+  let u = (raw || "").trim().replace(/\s+/g, "_");
+  if(!u) return "";
+  if(!u.startsWith("@")) u = "@" + u;
+  return u;
+}
+
+function makeFishKey(name){
+  const u = normalizeUsername(name);
+  return encodeURIComponent(u.replace(/^@+/, ""));
+}
+
+let myName = "", myFlowerNumber = 0, fishes = [];
+let myMinutes = 0, totalMinutes = 0;
+
+try{
+  let saved = localStorage.getItem("bahirtna_fog_users");
+  if(saved) fishes = JSON.parse(saved);
+  let savedMe = localStorage.getItem("bahirtna_fog_me");
+  if(savedMe){
+    let me = JSON.parse(savedMe);
+    myName = me.name || "";
+    myFlowerNumber = me.number || 0;
+    myMinutes = me.minutes || 0;
+  }
+  let savedTotal = localStorage.getItem("bahirtna_fog_totalMinutes");
+  if(savedTotal) totalMinutes = parseInt(savedTotal, 10) || 0;
+}catch(e){ fishes = []; }
+
+if(fishes.length === 0 && myFlowerNumber > 0){
+  myFlowerNumber = 0; myName = ""; myMinutes = 0;
+  try{ localStorage.removeItem("bahirtna_fog_me"); }catch(e){}
+}
+
+fishes.forEach((f, idx)=>{
+  if(typeof f.x !== "number") f.x = 210;
+  if(typeof f.y !== "number") f.y = 210;
+  if(typeof f.angle !== "number") f.angle = Math.random() * Math.PI * 2;
+  if(!f.number) f.number = idx + 1;
+  if(!f.seed) f.seed = idx * 1.7 + Math.random() * 5;
+});
+
+function saveAll(){
+  try{
+    localStorage.setItem("bahirtna_fog_users", JSON.stringify(fishes));
+    localStorage.setItem("bahirtna_fog_me", JSON.stringify({name: myName, number: myFlowerNumber, minutes: myMinutes}));
+    localStorage.setItem("bahirtna_fog_totalMinutes", totalMinutes);
+  }catch(e){}
+}
+
+function syncFishToFirebase(fish){
+  if(!fish || !fish.name) return;
+  const key = fish.key || makeFishKey(fish.name);
+  set(ref(db, `daee/lake/fishes/${key}`), {
+    key,
+    number: fish.number,
+    name: fish.name,
+    minutes: fish.minutes || 0,
+    x: Number((fish.x ?? 210).toFixed(2)),
+    y: Number((fish.y ?? 210).toFixed(2)),
+    angle: Number((fish.angle ?? 0).toFixed(4)),
+    seed: fish.seed || 1
+  }).catch(()=>{});
+}
+
+function syncTotalMinutesToFirebase(){
+  set(lakeTotalMinutesRef, totalMinutes).catch(()=>{});
+}
+
+onValue(lakeFishesRef, (snapshot)=>{
+  const data = snapshot.val();
+  if(!data) return;
+
+  const remoteList = Object.values(data);
+  if(remoteList.length === 0) return;
+
+  const currentByKey = new Map(fishes.map(f => [f.key || makeFishKey(f.name), f]));
+  fishes = remoteList.map((rf, idx)=>{
+    const k = rf.key || makeFishKey(rf.name);
+    const localF = currentByKey.get(k);
+    const isCurrentUser = Boolean(myName && rf.name === myName);
+    return {
+      key: k,
+      number: rf.number || idx + 1,
+      name: rf.name,
+      minutes: isCurrentUser ? Math.max(rf.minutes || 0, myMinutes) : (rf.minutes || 0),
+      x: isCurrentUser && localF ? localF.x : (typeof rf.x === "number" ? rf.x : 210),
+      y: isCurrentUser && localF ? localF.y : (typeof rf.y === "number" ? rf.y : 210),
+      angle: isCurrentUser && localF ? localF.angle : (typeof rf.angle === "number" ? rf.angle : 0),
+      seed: rf.seed || (idx * 1.7 + 1)
+    };
+  });
+
+  if(myName){
+    const mine = fishes.find(f => f.name === myName);
+    if(mine){
+      myFlowerNumber = mine.number;
+      myMinutes = mine.minutes || myMinutes;
+    }
+  }
+
+  saveAll();
+  updateUI();
+  if(document.getElementById("rankScreen").classList.contains("active")){
+    updateRank();
+  }
+});
+
+onValue(lakeTotalMinutesRef, (snapshot)=>{
+  const val = snapshot.val();
+  if(typeof val === "number"){
+    totalMinutes = Math.max(val, totalMinutes);
+    saveAll();
+    updateUI();
+  }
+});
+
+function isNightMode(){
+  let h = new Date().getHours();
+  return (h >= 19 || h < 5);
+}
+
+function getTimeLabel(){
+  return isNightMode() ? "ليل" : "نهار";
+}
+
+function saveAccount(){
+  if(!myName) return;
+  let accs = JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]");
+  if(!accs.find(a => a.name === myName)) accs.push({name: myName, number: myFlowerNumber});
+  localStorage.setItem("bahirtna_fog_accounts", JSON.stringify(accs));
+}
+
+function toggleSettings(){
+  let p = document.getElementById("settingsPanel");
+  p.classList.toggle("open");
+  document.getElementById("settingsName").innerText = myName || "ضيف";
+  document.getElementById("timeModeText").innerText = getTimeLabel();
+  let accListEl = document.getElementById("accountsList");
+  if(accListEl){
+    let accs = JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]");
+    accListEl.innerHTML = accs.map(a =>
+      `<div class="stat-box" onclick="loginAs('${a.name}')"><span>${a.name}</span><span>سمكة #${a.number}</span></div>`
+    ).join("");
+  }
+}
+
+function loginAs(name){
+  enterLake(name);
+  toggleSettings();
+}
+
+function getChaseSpeedFromMinutes(mins){
+  const m = Math.max(0, mins || 0);
+  return Math.min(5.2, 1.35 + (m / 60) * 1.45);
+}
+
+function drawSmoothFish(ctx, cx, cy, fish, time){
+  const isMine = Boolean(myName && fish.name === myName) || (myFlowerNumber > 0 && fish.number === myFlowerNumber);
+  const night = isNightMode();
+
+  const scale = 1.0;
+  const t = time * 0.0045 + (fish.seed || 0);
+  const tailSwing = Math.sin(t) * 7.5;
+  const finFlutter = Math.sin(t * 1.4) * 3.2;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(fish.angle || 0);
+  ctx.scale(scale, scale);
+
+  if(isMine){
+    const pulse = 0.5 + 0.5 * Math.sin(time * 0.0035);
+    const glowStrength = night ? (18 + pulse * 8) : (12 + pulse * 5);
+    const glowAlpha = night ? (0.34 + pulse * 0.14) : (0.22 + pulse * 0.08);
+
+    const glowGrad = ctx.createRadialGradient(0, -1, 3, 0, -1, 28 + pulse * 5);
+    glowGrad.addColorStop(0, `rgba(255, 255, 255, ${glowAlpha.toFixed(3)})`);
+    glowGrad.addColorStop(0.55, `rgba(245, 248, 255, ${(glowAlpha * 0.35).toFixed(3)})`);
+    glowGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = glowGrad;
+    ctx.beginPath();
+    ctx.arc(0, -1, 28 + pulse * 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+    ctx.shadowBlur = glowStrength;
+  } else {
+    ctx.shadowColor = night ? "rgba(180, 190, 205, 0.28)" : "rgba(120, 130, 145, 0.14)";
+    ctx.shadowBlur = night ? 8 : 4;
+  }
+
+  const bodyFill = isMine ? "#ffffff" : "#08090b";
+  const finFill  = isMine ? "rgba(255, 255, 255, 0.78)" : "rgba(16, 18, 22, 0.9)";
+  const edgeStroke = isMine ? "rgba(255, 255, 255, 0.95)" : "rgba(110, 118, 132, 0.55)";
+
+  ctx.fillStyle = finFill;
+  ctx.beginPath();
+  ctx.moveTo(-4, -3);
+  ctx.quadraticCurveTo(-17 - finFlutter, 2, -11, 10);
+  ctx.quadraticCurveTo(-6, 6, -4, 3);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(4, -3);
+  ctx.quadraticCurveTo(17 + finFlutter, 2, 11, 10);
+  ctx.quadraticCurveTo(6, 6, 4, 3);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 12);
+  ctx.quadraticCurveTo(tailSwing * 0.6, 21, -7 + tailSwing, 30);
+  ctx.quadraticCurveTo(tailSwing * 0.8, 25, 0, 23);
+  ctx.quadraticCurveTo(tailSwing * 0.8, 25, 7 + tailSwing, 30);
+  ctx.quadraticCurveTo(tailSwing * 0.6, 21, 0, 12);
+  ctx.fill();
+
+  ctx.fillStyle = bodyFill;
+  ctx.strokeStyle = edgeStroke;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(0, -17);
+  ctx.bezierCurveTo(9, -12, 8, 4, 0, 15);
+  ctx.bezierCurveTo(-8, 4, -9, -12, 0, -17);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = isMine ? "rgba(210, 220, 235, 0.65)" : "rgba(120, 128, 142, 0.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, -9);
+  ctx.quadraticCurveTo(tailSwing * 0.22, 2, tailSwing * 0.35, 11);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+const fogClouds = Array.from({ length: 9 }, (_, i) => ({
+  x: (i * 95) % 520,
+  y: (i * 73) % 520,
+  r: 85 + (i % 4) * 35,
+  vx: 0.14 + (i % 3) * 0.07,
+  vy: -0.05 + (i % 2) * 0.1,
+  alpha: 0.11 + (i % 3) * 0.04
+}));
+
+function drawGrayWater(ctx, time, worldW, worldH){
+  const night = isNightMode();
+  const waterGrad = ctx.createRadialGradient(
+    worldW * 0.5, worldH * 0.5, 20,
+    worldW * 0.5, worldH * 0.5, worldW * 0.72
+  );
+  if(night){
+    waterGrad.addColorStop(0, "#33373d");
+    waterGrad.addColorStop(0.55, "#23262b");
+    waterGrad.addColorStop(1, "#141619");
+  } else {
+    waterGrad.addColorStop(0, "#565c64");
+    waterGrad.addColorStop(0.55, "#41464d");
+    waterGrad.addColorStop(1, "#2c3036");
+  }
+  ctx.fillStyle = waterGrad;
+  ctx.fillRect(0, 0, worldW, worldH);
+
+  ctx.save();
+  for(let k = 0; k < 4; k++){
+    const pulse = (Math.sin(time * 0.0008 + k * 1.5) + 1) * 0.5;
+    ctx.strokeStyle = night
+      ? `rgba(170, 178, 190, ${(0.03 + pulse * 0.025).toFixed(3)})`
+      : `rgba(210, 216, 224, ${(0.04 + pulse * 0.03).toFixed(3)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(worldW * 0.5, worldH * 0.5, 75 + k * 65 + pulse * 12, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawFogOverlay(ctx, worldW, worldH){
+  const night = isNightMode();
+  ctx.save();
+  fogClouds.forEach(c => {
+    c.x += c.vx;
+    c.y += c.vy;
+    if(c.x - c.r > worldW) c.x = -c.r;
+    if(c.y - c.r > worldH) c.y = -c.r;
+    if(c.y + c.r < 0) c.y = worldH + c.r;
+
+    const a = night ? c.alpha * 0.72 : c.alpha;
+    const g = ctx.createRadialGradient(c.x, c.y, c.r * 0.1, c.x, c.y, c.r);
+    g.addColorStop(0, night ? `rgba(155, 162, 172, ${a.toFixed(3)})` : `rgba(218, 223, 230, ${a.toFixed(3)})`);
+    g.addColorStop(0.6, night ? `rgba(120, 126, 136, ${(a * 0.55).toFixed(3)})` : `rgba(185, 192, 200, ${(a * 0.55).toFixed(3)})`);
+    g.addColorStop(1, "rgba(150, 156, 165, 0)");
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
+function getLakeScaleForCount(fishCount){
+  if(fishCount <= 1) return { worldScale: 1.0, zoom: 1.0 };
+  if(fishCount === 2) return { worldScale: 2.0, zoom: 0.78 };
+  const extra = fishCount - 2;
+  const worldScale = 2.0 + Math.log2(1 + extra) * 0.65;
+  const zoom = Math.max(0.42, 0.78 / (1 + extra * 0.08));
+  return { worldScale, zoom };
+}
+
+const bubbles = [];
+function spawnBubble(worldW, worldH, x = null, y = null){
+  bubbles.push({
+    x: x !== null ? x : Math.random() * worldW,
+    y: y !== null ? y : worldH - 10,
+    r: 1.5 + Math.random() * 3.0,
+    vy: 0.45 + Math.random() * 0.8,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.25 + Math.random() * 0.35
+  });
+}
+
+function updateAndDrawBubbles(ctx, worldW, worldH, time){
+  if(bubbles.length < 26 && Math.random() < 0.17) spawnBubble(worldW, worldH);
+  for(let i = bubbles.length - 1; i >= 0; i--){
+    const b = bubbles[i];
+    b.y -= b.vy;
+    b.x += Math.sin(time * 0.002 + b.phase) * 0.35;
+    if(b.y < -15){ bubbles.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = b.alpha;
+    ctx.strokeStyle = "#e6ebf2";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+let fingerTarget = { active: false, x: 0, y: 0 };
+
+function stepFishInfinityPlay(list, baseSize, time){
+  const { worldScale, zoom } = getLakeScaleForCount(list.length);
+  const worldW = baseSize * worldScale, worldH = baseSize * worldScale;
+
+  // Wide roaming margin outside visible lake bounds so fish can cross edges naturally
+  // and return smoothly when touched or guided back into view.
+  const roamMargin = Math.max(240, baseSize * 0.75);
+  const minX = -roamMargin;
+  const maxX = worldW + roamMargin;
+  const minY = -roamMargin;
+  const maxY = worldH + roamMargin;
+
+  list.forEach((f, idx) => {
+    if(typeof f.x !== "number") f.x = (worldW * (idx + 1)) / (list.length + 1);
+    if(typeof f.y !== "number") f.y = worldH * (0.35 + 0.3 * (idx % 2));
+    if(typeof f.angle !== "number") f.angle = Math.random() * Math.PI * 2;
+    if(!f.seed) f.seed = idx * 1.7 + Math.random() * 5;
+    if(!f.playCooldown) f.playCooldown = 0;
+    if(!f.playState) f.playState = null;
+  });
+
+  const triggerDist = 58;
+  for(let i = 0; i < list.length; i++){
+    for(let j = i + 1; j < list.length; j++){
+      const a = list[i], b = list[j];
+      if(a.playState || b.playState || a.playCooldown > 0 || b.playCooldown > 0) continue;
+
+      const dist = Math.hypot(b.x - a.x, b.y - a.y);
+      if(dist < triggerDist && dist > 1){
+        const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+        const radius = Math.max(30, dist * 0.85);
+        const rot = Math.atan2(b.y - a.y, b.x - a.x);
+
+        a.playState = { cx: midX, cy: midY, radius, rot, phaseOffset: 0, progress: 0, partDir: -1 };
+        b.playState = { cx: midX, cy: midY, radius, rot, phaseOffset: Math.PI, progress: 0, partDir: 1 };
+
+        spawnBubble(worldW, worldH, midX, midY);
+      }
+    }
+  }
+
+  list.forEach(f => {
+    const isMine = Boolean(myName && f.name === myName) || (myFlowerNumber > 0 && f.number === myFlowerNumber);
+    if(f.playCooldown > 0) f.playCooldown--;
+
+    if(isMine && fingerTarget.active){
+      f.playState = null;
+      const dx = fingerTarget.x - f.x;
+      const dy = fingerTarget.y - f.y;
+      const distToFinger = Math.hypot(dx, dy);
+      if(distToFinger > 6){
+        f.angle = Math.atan2(dx, -dy);
+        const chaseSpeed = getChaseSpeedFromMinutes(f.minutes || myMinutes);
+        const step = Math.min(distToFinger, chaseSpeed);
+        f.x += (dx / distToFinger) * step;
+        f.y += (dy / distToFinger) * step;
+        if(Math.random() < 0.22) spawnBubble(worldW, worldH, f.x, f.y);
+      }
+    } else if(f.playState){
+      const p = f.playState;
+      p.progress += 0.018;
+      const theta = p.progress * Math.PI * 2 + p.phaseOffset;
+
+      const lx = Math.sin(theta) * p.radius;
+      const ly = Math.sin(theta * 2) * (p.radius * 0.52);
+
+      const nextX = p.cx + (lx * Math.cos(p.rot) - ly * Math.sin(p.rot));
+      const nextY = p.cy + (lx * Math.sin(p.rot) + ly * Math.cos(p.rot));
+
+      f.angle = Math.atan2(nextY - f.y, nextX - f.x) + Math.PI / 2;
+      f.x = nextX; f.y = nextY;
+
+      if(p.progress >= 1){
+        f.angle += p.partDir * 0.7;
+        f.playState = null;
+        f.playCooldown = 155;
+      }
+    } else {
+      f.angle += Math.sin(time * 0.0012 + f.seed) * 0.018;
+      const speed = 1.15;
+      f.x += Math.sin(f.angle) * speed;
+      f.y -= Math.cos(f.angle) * speed;
+    }
+
+    // Soft outer turn-around far outside the screen so the lake feels open and unboxed
+    if(f.x < minX){ f.x = minX; f.angle = Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
+    if(f.x > maxX){ f.x = maxX; f.angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
+    if(f.y < minY){ f.y = minY; f.angle = Math.PI + (Math.random() - 0.5) * 0.4; }
+    if(f.y > maxY){ f.y = maxY; f.angle = (Math.random() - 0.5) * 0.4; }
+  });
+
+  return { worldW, worldH, zoom };
+}
+
+
+
+function show(id, btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const target = document.getElementById(id); if(target) target.classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id === 'rankScreen') updateRank();
+  if(id === 'home') updateUI();
+}
+function goToLake(){ show('lakeScreen', document.querySelectorAll('.bottom-nav button')[2]); }
+function goToTimer(){ show('timerScreen', document.querySelectorAll('.bottom-nav button')[1]); }
+
+function simplifyForSimilarity(handle){
+  return normalizeUsername(handle)
+    .replace(/^@+/, "")
+    .replace(/[_\-.]+/g, "");
+}
+
+function isSimilarUsername(aHandle, bHandle){
+  const a = normalizeUsername(aHandle).replace(/^@+/, "");
+  const b = normalizeUsername(bHandle).replace(/^@+/, "");
+  if(!a || !b) return false;
+  if(a === b) return true;
+
+  const sa = simplifyForSimilarity(a);
+  const sb = simplifyForSimilarity(b);
+  if(sa && sb && sa === sb) return true;
+
+  const shorter = sa.length <= sb.length ? sa : sb;
+  const longer = sa.length > sb.length ? sa : sb;
+  if(shorter.length >= 3 && longer.includes(shorter)){
+    return shorter.length / longer.length >= 0.65;
+  }
+  return false;
+}
+
+function enterLake(forcedName = ""){
+  const inp = document.getElementById("nameInput");
+  const isFromSavedAccount = typeof forcedName === "string" && forcedName.trim().length > 0;
+  const rawVal = isFromSavedAccount
+    ? forcedName.trim()
+    : ((inp && inp.value.trim()) || "");
+  if(!rawVal){ alert("اكتب اليوزر نيم أولًا للدخول إلى البحيرة"); return; }
+
+  const handleVal = normalizeUsername(rawVal);
+  if(!handleVal || handleVal === "@"){ alert("اكتب يوزر نيم صحيح أولًا."); return; }
+
+  const savedAccounts = JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]");
+  const mySavedHandle = normalizeUsername(myName);
+  const isMySavedAccount =
+    (mySavedHandle && mySavedHandle === handleVal) ||
+    savedAccounts.some(a => normalizeUsername(a.name) === handleVal);
+
+  const exactMatch = fishes.find(f => normalizeUsername(f.name) === handleVal);
+  if(exactMatch && !isMySavedAccount && !isFromSavedAccount){
+    alert("اليوزر نيم ده مستخدم بالفعل، اختار يوزر نيم تاني.");
+    return;
+  }
+
+  const similarMatch = fishes.find(f => {
+    const otherHandle = normalizeUsername(f.name);
+    if(otherHandle === handleVal) return false;
+    const isSameSaved =
+      (mySavedHandle && otherHandle === mySavedHandle) ||
+      savedAccounts.some(a => normalizeUsername(a.name) === otherHandle);
+    if(isSameSaved) return false;
+    return isSimilarUsername(handleVal, otherHandle);
+  });
+
+  if(similarMatch && !isFromSavedAccount){
+    alert(`تنبيه: يوجد يوزر نيم متشابه بالفعل (${similarMatch.name}). يُمنع استخدامه أو الدخول به، اختر يوزر نيم مختلفًا تمامًا.`);
+    return;
+  }
+
+  myName = exactMatch ? normalizeUsername(exactMatch.name) : handleVal;
+
+  let targetFish = null;
+  if(exactMatch){
+    exactMatch.name = myName;
+    myFlowerNumber = exactMatch.number;
+    myMinutes = exactMatch.minutes || myMinutes;
+    targetFish = exactMatch;
+  } else {
+    const newNum = fishes.length + 1;
+    const { worldScale } = getLakeScaleForCount(newNum);
+    const wSize = 420 * worldScale;
+    targetFish = {
+      key: makeFishKey(myName),
+      number: newNum,
+      name: myName,
+      minutes: myMinutes,
+      x: wSize * (0.25 + Math.random() * 0.5),
+      y: wSize * (0.25 + Math.random() * 0.5),
+      angle: Math.random() * Math.PI * 2,
+      seed: Math.random() * 10
+    };
+    fishes.push(targetFish);
+    myFlowerNumber = newNum;
+  }
+
+  saveAll();
+  saveAccount();
+  syncFishToFirebase(targetFish);
+
+  document.getElementById("startScreen").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+  document.getElementById("bottomNav").style.display = "flex";
+  updateUI();
+}
+
+function updateUI(){
+  document.getElementById("welcomeText").innerText = myName ? `أهلًا يا ${myName}` : "جاهز تبدأ مذاكرة؟";
+  document.getElementById("homeCount").innerText = fishes.length + " سمكة";
+  document.getElementById("totalFlowers").innerText = fishes.length + " سمكة";
+  document.getElementById("homeMyNumber").innerText = myFlowerNumber > 0 ? `#${myFlowerNumber}` : "-";
+  document.getElementById("homeMinutes").innerText = myMinutes + " دقيقة";
+  document.getElementById("homeTotalMinutes").innerText = totalMinutes + " دقيقة";
+  document.getElementById("myMinutesText").innerText = myMinutes + " دقيقة";
+}
+
+let timerSeconds = 25 * 60, timerInterval = null, distractions = 0;
+let timerEndTimestamp = null;
+let lastCompletedMinuteMark = 25 * 60;
+
+function formatTimer(sec){
+  const safeSec = Math.max(0, Math.floor(sec));
+  return String(Math.floor(safeSec/60)).padStart(2,'0') + ":" + String(safeSec%60).padStart(2,'0');
+}
+
+function awardElapsedStudyMinutes(remainingSec){
+  // Count full 60-second chunks elapsed since timer started (including time while screen was locked/backgrounded)
+  const elapsedTotalSec = Math.max(0, (25 * 60) - remainingSec);
+  const completedMinutes = Math.floor(elapsedTotalSec / 60);
+  const previouslyAwardedMinutes = Math.floor(((25 * 60) - lastCompletedMinuteMark) / 60);
+  const newMinutes = completedMinutes - previouslyAwardedMinutes;
+
+  if(newMinutes > 0){
+    myMinutes += newMinutes;
+    totalMinutes += newMinutes;
+    lastCompletedMinuteMark = (25 * 60) - (completedMinutes * 60);
+
+    const myFish = fishes.find(f => f.name === myName || f.number === myFlowerNumber);
+    if(myFish){
+      myFish.minutes = myMinutes;
+      syncFishToFirebase(myFish);
+    }
+    syncTotalMinutesToFirebase();
+    saveAll();
+    updateUI();
+  }
+}
+
+function tickTimer(){
+  if(!timerEndTimestamp) return;
+  const now = Date.now();
+  const rem = Math.max(0, Math.ceil((timerEndTimestamp - now) / 1000));
+  timerSeconds = rem;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+
+  awardElapsedStudyMinutes(rem);
+
+  if(rem <= 0){
+    pauseTimer();
+    timerSeconds = 25 * 60;
+    lastCompletedMinuteMark = 25 * 60;
+    document.getElementById("timerText").innerText = "25:00";
+    document.getElementById("timerNameText").innerText = "انتهت الجلسة";
+  }
+}
+
+function startTimer(){
+  if(timerInterval) return;
+  document.getElementById("timerNameText").innerText = "ركّز";
+  if(timerSeconds === 25 * 60){
+    lastCompletedMinuteMark = 25 * 60;
+  }
+  timerEndTimestamp = Date.now() + timerSeconds * 1000;
+  tickTimer();
+  timerInterval = setInterval(tickTimer, 500);
+}
+
+function pauseTimer(){
+  if(timerEndTimestamp){
+    timerSeconds = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    awardElapsedStudyMinutes(timerSeconds);
+  }
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndTimestamp = null;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+  document.getElementById("timerNameText").innerText = "متوقف مؤقتًا";
+}
+
+function resetTimer(){
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndTimestamp = null;
+  timerSeconds = 25 * 60;
+  lastCompletedMinuteMark = 25 * 60;
+  document.getElementById("timerText").innerText = "25:00";
+  document.getElementById("timerNameText").innerText = "ركّز!";
+}
+// Keep the timer running seamlessly when the phone locks or goes to background
+// without incrementing distractions on screen lock / backgrounding.
+document.addEventListener("visibilitychange", ()=>{
+  if(!document.hidden && timerInterval && timerEndTimestamp){
+    tickTimer();
+  }
+});
+
+function updateRank(){
+  const list = document.getElementById("rankList");
+  if(!list) return;
+  if(fishes.length === 0){ list.innerHTML = "<p>لا يوجد مستخدمون بعد</p>"; return; }
+  const sorted = [...fishes].sort((a,b)=>(b.minutes||0)-(a.minutes||0));
+  list.innerHTML = sorted.map((f, i)=>{
+    const isMe = f.name === myName;
+    return `
+      <div class="stat-box">
+        <span>#${i+1} ${isMe ? "(أنت)" : ""} ${f.name} (سمكة #${f.number})</span>
+        <b>${f.minutes||0} دقيقة</b>
+      </div>
+    `;
+  }).join("");
+}
+
+const lakeCanvas = document.getElementById("lakeCanvas");
+const lakeCtx = lakeCanvas.getContext("2d");
+let lastState = { worldW: 420, worldH: 420, zoom: 1 };
+
+function clientToWorld(clientX, clientY){
+  const rect = lakeCanvas.getBoundingClientRect();
+  const cx = (clientX - rect.left) * (lakeCanvas.width / rect.width);
+  const cy = (clientY - rect.top) * (lakeCanvas.height / rect.height);
+  const { worldW, worldH, zoom } = lastState;
+  const wx = (cx - (lakeCanvas.width - worldW * zoom) / 2) / zoom;
+  const wy = (cy - (lakeCanvas.height - worldH * zoom) / 2) / zoom;
+  return { wx, wy };
+}
+
+lakeCanvas.addEventListener("pointerdown", (e)=>{
+  if(fishes.length === 0) return;
+  lakeCanvas.setPointerCapture(e.pointerId);
+  const { wx, wy } = clientToWorld(e.clientX, e.clientY);
+  fingerTarget = { active: true, x: wx, y: wy };
+
+  const mine = fishes.find(f => Boolean(myName && f.name === myName) || (myFlowerNumber > 0 && f.number === myFlowerNumber));
+  if(mine){
+    mine.playState = null;
+    const dx = wx - mine.x;
+    const dy = wy - mine.y;
+    const dist = Math.hypot(dx, dy);
+    if(dist > 4){
+      mine.angle = Math.atan2(dx, -dy);
+      // Give a quick smooth pull toward the touched spot so an off-screen fish comes right back
+      const pull = Math.min(dist, Math.max(24, dist * 0.16));
+      mine.x += (dx / dist) * pull;
+      mine.y += (dy / dist) * pull;
+      spawnBubble(lastState.worldW || 420, lastState.worldH || 420, mine.x, mine.y);
+    }
+  }
+
+  let closest = null, minD = 42;
+  fishes.forEach(f=>{ const d = Math.hypot(f.x - wx, f.y - wy); if(d < minD){ minD = d; closest = f; } });
+  const infoBox = document.getElementById("flowerInfo");
+  if(closest){
+    infoBox.style.display = "block";
+    infoBox.innerText = `${closest.name} (#${closest.number}) - ${closest.minutes || 0} دقيقة`;
+  } else {
+    infoBox.style.display = "none";
+  }
+});
+
+lakeCanvas.addEventListener("pointermove", (e)=>{
+  if(!fingerTarget.active) return;
+  const { wx, wy } = clientToWorld(e.clientX, e.clientY);
+  fingerTarget.x = wx;
+  fingerTarget.y = wy;
+});
+
+function releaseFinger(){
+  fingerTarget.active = false;
+  if(myName){
+    const mine = fishes.find(f => f.name === myName);
+    if(mine) syncFishToFirebase(mine);
+  }
+}
+lakeCanvas.addEventListener("pointerup", releaseFinger);
+lakeCanvas.addEventListener("pointercancel", releaseFinger);
+
+setInterval(()=>{
+  if(!myName) return;
+  const mine = fishes.find(f => f.name === myName);
+  if(!mine) return;
+  const key = mine.key || makeFishKey(mine.name);
+  update(ref(db, `daee/lake/fishes/${key}`), {
+    x: Number((mine.x ?? 210).toFixed(2)),
+    y: Number((mine.y ?? 210).toFixed(2)),
+    angle: Number((mine.angle ?? 0).toFixed(4))
+  }).catch(()=>{});
+}, 400);
+
+function animateLake(time){
+  const state = stepFishInfinityPlay(fishes, 420, time);
+  lastState = state;
+
+  document.getElementById("zoomText").innerText = Math.round(state.zoom * 100) + "%";
+
+  lakeCtx.clearRect(0, 0, lakeCanvas.width, lakeCanvas.height);
+  lakeCtx.save();
+
+  const viewW = state.worldW * state.zoom, viewH = state.worldH * state.zoom;
+  lakeCtx.translate((lakeCanvas.width - viewW) / 2, (lakeCanvas.height - viewH) / 2);
+  lakeCtx.scale(state.zoom, state.zoom);
+
+  drawGrayWater(lakeCtx, time, state.worldW, state.worldH);
+  updateAndDrawBubbles(lakeCtx, state.worldW, state.worldH, time);
+
+  if(fingerTarget.active){
+    lakeCtx.save();
+    lakeCtx.strokeStyle = "rgba(255,255,255,0.45)";
+    lakeCtx.lineWidth = 1.4;
+    lakeCtx.beginPath();
+    lakeCtx.arc(fingerTarget.x, fingerTarget.y, 10, 0, Math.PI * 2);
+    lakeCtx.stroke();
+    lakeCtx.restore();
+  }
+
+  fishes.forEach(f => drawSmoothFish(lakeCtx, f.x, f.y, f, time));
+  drawFogOverlay(lakeCtx, state.worldW, state.worldH);
+
+  lakeCtx.restore();
+  requestAnimationFrame(animateLake);
+}
+
+Object.assign(window, {
+  toggleSettings,
+  enterLake,
+  loginAs,
+  show,
+  goToLake,
+  goToTimer,
+  startTimer,
+  pauseTimer,
+  resetTimer
+});
+
+if(myName){
+  document.getElementById("startScreen").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+  document.getElementById("bottomNav").style.display = "flex";
+  updateUI();
+}
+requestAnimationFrame(animateLake);
+</script>
+</body>
+</html>

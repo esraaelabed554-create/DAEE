@@ -40,6 +40,29 @@
     padding:12px 18px; border:1px solid #383c43; background:transparent;
     color:#e0e4ea; border-radius:12px; cursor:pointer; font-size:14px;
   }
+  .settings-action-btn{
+    width:100%; padding:11px 14px; border-radius:12px; margin-top:10px;
+    font-size:14px; font-weight:700; cursor:pointer; text-align:center;
+  }
+  .btn-logout-account{
+    border:1px solid #4a262a; background:#14090b; color:#ff9ea6;
+  }
+  .btn-logout-account:hover{background:#210d11;}
+  .btn-exit-app{
+    border:1px solid #343840; background:#101216; color:#ffffff;
+  }
+  .btn-exit-app:hover{background:#1b1e24;}
+  .confirm-box{
+    background:#0d0e11; border:1px solid #2c3038; border-radius:12px;
+    padding:12px; margin-top:10px; text-align:center;
+  }
+  .confirm-box p{color:#ffffff; margin:0 0 10px; font-size:13.5px; font-weight:600;}
+  .confirm-actions{display:flex; gap:8px;}
+  .confirm-actions button{
+    flex:1; padding:9px; border-radius:10px; font-weight:700; cursor:pointer; font-size:13.5px;
+  }
+  .btn-yes{background:#ffffff; color:#000000; border:none;}
+  .btn-no{background:transparent; color:#d6dbe2; border:1px solid #383c43;}
   .bottom-nav{
     position:fixed; bottom:0; left:0; right:0; display:flex; gap:6px;
     padding:10px; background:#000000; border-top:1px solid #1a1c20; z-index:99;
@@ -127,12 +150,33 @@
   <hr style="border-color:#1e2024;">
   <p id="timeModeText" style="font-size:13px;"></p>
   <div id="accountsList"></div>
+
+  <hr style="border-color:#1e2024; margin-top:16px;">
+
+  <button type="button" class="settings-action-btn btn-logout-account" onclick="askLogoutAccount()">
+    تسجيل خروج من الحساب
+  </button>
+
+  <div id="logoutConfirmBox" class="confirm-box" style="display:none;">
+    <p>هل فعلاً عايز تسيب حسابك؟</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-yes" onclick="confirmLogoutAccount(true)">اه</button>
+      <button type="button" class="btn-no" onclick="confirmLogoutAccount(false)">لأ</button>
+    </div>
+  </div>
+
+  <button type="button" class="settings-action-btn btn-exit-app" onclick="exitApplication()">
+    خروج من التطبيق
+  </button>
 </div>
 
 <div id="startScreen" class="screen active">
   <div class="card">
     <h2>ضي</h2>
     <p>كل واحد ليه سمكة في البحيرة</p>
+    <div id="exitNoticeBox" class="confirm-box" style="display:none; margin-bottom:12px;">
+      <p style="margin:0; color:#d6dbe2; font-weight:500;">تم الخروج من التطبيق. يمكنك إغلاق النافذة أو إدخال يوزر نيم للدخول مجددًا.</p>
+    </div>
     <div class="student-msg">عايز أقولك إن إلي عمل هذا التطبيق طالب غالبًا في سنك وكان من دفعة أولى ثانوي 2027، بنى الفكرة وسط ضغط وصعاب صحية وصراع عشان يكمل وهو بيحاول أنه يلتزم ويكمل. متستهونش بنفسك؛ الي بيتجاوز الصعب هيوصل لي مكانة مختلفة عن الشخص العادي، ف متستهونش ب طاقتك أبدًا تحت أي ظرف. ركّز على هدفك، واكتبه، وخلي أسبوعين كاملين كل تركيزك فيهم على أهدافك دي هتلاقي نفسك بتموت نفسك عشان تنجح وفعلاً هتحققه.🤍</div>
 
     <input type="text" id="nameInput" placeholder="اكتب اليوزر نيم (مثال: @nour_2027)" maxlength="24" autocomplete="username" dir="ltr">
@@ -193,8 +237,8 @@
   <button onclick="show('timerScreen',this)">المؤقت</button>
   <button onclick="show('lakeScreen',this)">البحيرة</button>
   <button onclick="show('rankScreen',this)">ترتيب السمك</button>
-</div>
-<script type="module">
+      </div>
+      <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getDatabase,
@@ -357,6 +401,8 @@ function saveAccount(){
 function toggleSettings(){
   let p = document.getElementById("settingsPanel");
   p.classList.toggle("open");
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if(confirmBox) confirmBox.style.display = "none";
   document.getElementById("settingsName").innerText = myName || "ضيف";
   document.getElementById("timeModeText").innerText = getTimeLabel();
   let accListEl = document.getElementById("accountsList");
@@ -366,6 +412,77 @@ function toggleSettings(){
       `<div class="stat-box" onclick="loginAs('${a.name}')"><span>${a.name}</span><span>سمكة #${a.number}</span></div>`
     ).join("");
   }
+}
+
+function askLogoutAccount(){
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if(!confirmBox) return;
+  confirmBox.style.display = confirmBox.style.display === "none" ? "block" : "none";
+}
+
+function confirmLogoutAccount(confirmed){
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if(confirmBox) confirmBox.style.display = "none";
+  if(!confirmed) return;
+
+  if(myName){
+    const currentFish = fishes.find(f => f.name === myName || f.number === myFlowerNumber);
+    if(currentFish){
+      currentFish.minutes = Math.max(currentFish.minutes || 0, myMinutes || 0);
+      syncFishToFirebase(currentFish);
+    }
+    saveAccount();
+  }
+
+  saveAll();
+  myName = "";
+  myFlowerNumber = 0;
+  myMinutes = 0;
+  fingerTarget.active = false;
+
+  try{
+    localStorage.removeItem("bahirtna_fog_me");
+  }catch(e){}
+
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if(exitNotice) exitNotice.style.display = "none";
+
+  const inp = document.getElementById("nameInput");
+  if(inp) inp.value = "";
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("startScreen").classList.add("active");
+  document.getElementById("bottomNav").style.display = "none";
+  document.getElementById("settingsPanel").classList.remove("open");
+  document.getElementById("settingsName").innerText = "ضيف";
+  updateUI();
+}
+
+function exitApplication(){
+  if(myName){
+    const currentFish = fishes.find(f => f.name === myName || f.number === myFlowerNumber);
+    if(currentFish){
+      currentFish.minutes = Math.max(currentFish.minutes || 0, myMinutes || 0);
+      syncFishToFirebase(currentFish);
+    }
+    saveAccount();
+  }
+  saveAll();
+
+  document.getElementById("settingsPanel").classList.remove("open");
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if(confirmBox) confirmBox.style.display = "none";
+
+  try{
+    window.open("", "_self");
+    window.close();
+  }catch(e){}
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("startScreen").classList.add("active");
+  document.getElementById("bottomNav").style.display = "none";
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if(exitNotice) exitNotice.style.display = "block";
 }
 
 function loginAs(name){
@@ -571,8 +688,6 @@ function stepFishInfinityPlay(list, baseSize, time){
   const { worldScale, zoom } = getLakeScaleForCount(list.length);
   const worldW = baseSize * worldScale, worldH = baseSize * worldScale;
 
-  // Wide roaming margin outside visible lake bounds so fish can cross edges naturally
-  // and return smoothly when touched or guided back into view.
   const roamMargin = Math.max(240, baseSize * 0.75);
   const minX = -roamMargin;
   const maxX = worldW + roamMargin;
@@ -639,31 +754,27 @@ function stepFishInfinityPlay(list, baseSize, time){
       f.angle = Math.atan2(nextY - f.y, nextX - f.x) + Math.PI / 2;
       f.x = nextX; f.y = nextY;
 
-      if(p.progress >= 1){
-        f.angle += p.partDir * 0.7;
-        f.playState = null;
-        f.playCooldown = 155;
-      }
-    } else {
       f.angle += Math.sin(time * 0.0012 + f.seed) * 0.018;
       const speed = 1.15;
       f.x += Math.sin(f.angle) * speed;
       f.y -= Math.cos(f.angle) * speed;
     }
 
-    // Soft outer turn-around far outside the screen so the lake feels open and unboxed
     if(f.x < minX){ f.x = minX; f.angle = Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
     if(f.x > maxX){ f.x = maxX; f.angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
     if(f.y < minY){ f.y = minY; f.angle = Math.PI + (Math.random() - 0.5) * 0.4; }
     if(f.y > maxY){ f.y = maxY; f.angle = (Math.random() - 0.5) * 0.4; }
   });
 
+      if(p.progress >= 1){
+        f.angle += p.partDir * 0.7;
+        f.playState = null;
+        f.playCooldown = 155;
+      }
+    } else {
   return { worldW, worldH, zoom };
 }
-
-
-
-function show(id, btn){
+        function show(id, btn){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id); if(target) target.classList.add('active');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
@@ -766,6 +877,9 @@ function enterLake(forcedName = ""){
   saveAccount();
   syncFishToFirebase(targetFish);
 
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if(exitNotice) exitNotice.style.display = "none";
+
   document.getElementById("startScreen").classList.remove("active");
   document.getElementById("home").classList.add("active");
   document.getElementById("bottomNav").style.display = "flex";
@@ -792,7 +906,6 @@ function formatTimer(sec){
 }
 
 function awardElapsedStudyMinutes(remainingSec){
-  // Count full 60-second chunks elapsed since timer started (including time while screen was locked/backgrounded)
   const elapsedTotalSec = Math.max(0, (25 * 60) - remainingSec);
   const completedMinutes = Math.floor(elapsedTotalSec / 60);
   const previouslyAwardedMinutes = Math.floor(((25 * 60) - lastCompletedMinuteMark) / 60);
@@ -864,8 +977,7 @@ function resetTimer(){
   document.getElementById("timerText").innerText = "25:00";
   document.getElementById("timerNameText").innerText = "ركّز!";
 }
-// Keep the timer running seamlessly when the phone locks or goes to background
-// without incrementing distractions on screen lock / backgrounding.
+
 document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && timerInterval && timerEndTimestamp){
     tickTimer();
@@ -916,7 +1028,6 @@ lakeCanvas.addEventListener("pointerdown", (e)=>{
     const dist = Math.hypot(dx, dy);
     if(dist > 4){
       mine.angle = Math.atan2(dx, -dy);
-      // Give a quick smooth pull toward the touched spot so an off-screen fish comes right back
       const pull = Math.min(dist, Math.max(24, dist * 0.16));
       mine.x += (dx / dist) * pull;
       mine.y += (dy / dist) * pull;
@@ -999,6 +1110,9 @@ function animateLake(time){
 
 Object.assign(window, {
   toggleSettings,
+  askLogoutAccount,
+  confirmLogoutAccount,
+  exitApplication,
   enterLake,
   loginAs,
   show,

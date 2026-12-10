@@ -237,8 +237,8 @@
   <button onclick="show('timerScreen',this)">المؤقت</button>
   <button onclick="show('lakeScreen',this)">البحيرة</button>
   <button onclick="show('rankScreen',this)">ترتيب السمك</button>
-      </div>
-      <script type="module">
+</div>
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getDatabase,
@@ -683,11 +683,12 @@ function updateAndDrawBubbles(ctx, worldW, worldH, time){
 }
 
 let fingerTarget = { active: false, x: 0, y: 0 };
-
-function stepFishInfinityPlay(list, baseSize, time){
+  function stepFishInfinityPlay(list, baseSize, time){
   const { worldScale, zoom } = getLakeScaleForCount(list.length);
   const worldW = baseSize * worldScale, worldH = baseSize * worldScale;
 
+  // Wide roaming margin outside visible lake bounds so fish can cross edges naturally
+  // and return smoothly when touched or guided back into view.
   const roamMargin = Math.max(240, baseSize * 0.75);
   const minX = -roamMargin;
   const maxX = worldW + roamMargin;
@@ -754,27 +755,31 @@ function stepFishInfinityPlay(list, baseSize, time){
       f.angle = Math.atan2(nextY - f.y, nextX - f.x) + Math.PI / 2;
       f.x = nextX; f.y = nextY;
 
-      f.angle += Math.sin(time * 0.0012 + f.seed) * 0.018;
-      const speed = 1.15;
-      f.x += Math.sin(f.angle) * speed;
-      f.y -= Math.cos(f.angle) * speed;
-    }
-
-    if(f.x < minX){ f.x = minX; f.angle = Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
-    if(f.x > maxX){ f.x = maxX; f.angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
-    if(f.y < minY){ f.y = minY; f.angle = Math.PI + (Math.random() - 0.5) * 0.4; }
-    if(f.y > maxY){ f.y = maxY; f.angle = (Math.random() - 0.5) * 0.4; }
-  });
-
       if(p.progress >= 1){
         f.angle += p.partDir * 0.7;
         f.playState = null;
         f.playCooldown = 155;
       }
     } else {
+      f.angle += Math.sin(time * 0.0012 + f.seed) * 0.018;
+      const speed = 1.15;
+      f.x += Math.sin(f.angle) * speed;
+      f.y -= Math.cos(f.angle) * speed;
+    }
+
+    // Soft outer turn-around far outside the screen so the lake feels open and unboxed
+    if(f.x < minX){ f.x = minX; f.angle = Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
+    if(f.x > maxX){ f.x = maxX; f.angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.4; }
+    if(f.y < minY){ f.y = minY; f.angle = Math.PI + (Math.random() - 0.5) * 0.4; }
+    if(f.y > maxY){ f.y = maxY; f.angle = (Math.random() - 0.5) * 0.4; }
+  });
+
   return { worldW, worldH, zoom };
 }
-        function show(id, btn){
+
+
+
+function show(id, btn){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id); if(target) target.classList.add('active');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
@@ -906,6 +911,7 @@ function formatTimer(sec){
 }
 
 function awardElapsedStudyMinutes(remainingSec){
+  // Count full 60-second chunks elapsed since timer started (including time while screen was locked/backgrounded)
   const elapsedTotalSec = Math.max(0, (25 * 60) - remainingSec);
   const completedMinutes = Math.floor(elapsedTotalSec / 60);
   const previouslyAwardedMinutes = Math.floor(((25 * 60) - lastCompletedMinuteMark) / 60);
@@ -977,7 +983,8 @@ function resetTimer(){
   document.getElementById("timerText").innerText = "25:00";
   document.getElementById("timerNameText").innerText = "ركّز!";
 }
-
+// Keep the timer running seamlessly when the phone locks or goes to background
+// without incrementing distractions on screen lock / backgrounding.
 document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && timerInterval && timerEndTimestamp){
     tickTimer();
@@ -1028,6 +1035,7 @@ lakeCanvas.addEventListener("pointerdown", (e)=>{
     const dist = Math.hypot(dx, dy);
     if(dist > 4){
       mine.angle = Math.atan2(dx, -dy);
+      // Give a quick smooth pull toward the touched spot so an off-screen fish comes right back
       const pull = Math.min(dist, Math.max(24, dist * 0.16));
       mine.x += (dx / dist) * pull;
       mine.y += (dy / dist) * pull;

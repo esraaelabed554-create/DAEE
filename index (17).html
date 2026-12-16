@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ضي — Daee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #000000;
+      --card-bg: #0b0c0f;
+      --surface-bg: #12141a;
+      --border-color: #24272f;
+      --accent-color: #ffffff;
+      --accent-ink: #000000;
+      --muted-text: #9aa0a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Playpen Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-color);
+      color: #ffffff;
+      padding-bottom: 96px;
+      min-height: 100vh;
+    }
+
+    svg.ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    svg.ico-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      margin: auto;
+      border-bottom: 1px solid #16181e;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--surface-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .screen {
+      display: none;
+      padding: 16px;
+      margin: auto;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .center-card {
+      text-align: center;
+    }
+
+    h2, h3, h4 {
+      color: #ffffff;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
+    p, .muted {
+      color: var(--muted-text);
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-bg);
+      border: 1px solid #353944;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-bg);
+      border: 1px solid #313540;
+      color: #e5e7eb;
+      font-size: 11.5px;
+      margin-top: 6px;
+    }
+
+    .list-row-btn {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .list-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface-bg);
+      border: 1px solid #30343f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface-bg);
+      border: 1px solid #20232b;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #d6dbe2;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #1d2028;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #2a2d35;
+      background: #050608;
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+      margin-top: 8px;
+    }
+
+    input[type="number"] {
+      width: 78px;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      margin-top: 10px;
+      background: var(--accent-color);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-inline-main {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-color);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      padding: 9px 13px;
+      border: 1px solid #30343e;
+      background: var(--surface-bg);
+      color: #e5e7eb;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline.active-chip {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .stat-box {
+      background: var(--surface-bg);
+      border: 1px solid #20232b;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .control-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #07080b;
+      border: 1px solid #262a34;
+      border-radius: 14px;
+    }
+
+    .control-drawer.open {
+      display: block;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ai-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 14px;
+    }
+
+    .ai-mode-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted-text);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .ai-mode-tab.active {
+      background: var(--surface-bg);
+      border-color: #3a3f4c;
+      color: #ffffff;
+    }
+
+    .ai-hero {
+      text-align: center;
+      padding: 18px 8px 12px;
+    }
+
+    .ai-hero-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .quick-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .quick-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 10px 12px;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .quick-pill.active-chip {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .history-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 150;
+    }
+
+    .history-backdrop.open {
+      display: block;
+    }
+
+    .history-sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100%;
+      background: #050608;
+      border-left: 1px solid #24272f;
+      z-index: 160;
+      padding: 16px 14px 20px;
+      text-align: right;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .history-sidebar.open {
+      display: flex;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-filter-input {
+      margin-top: 0 !important;
+      padding: 9px 12px !important;
+      font-size: 13px !important;
+      border-radius: 14px !important;
+      background: var(--surface-bg) !important;
+      border-color: #262a34 !important;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e5e7eb;
+      cursor: pointer;
+      text-align: right;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .history-item:hover {
+      background: var(--surface-bg);
+    }
+
+    .history-item.active {
+      background: #171a22;
+      border-color: #2e3340;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .history-item-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-item-del {
+      background: transparent;
+      border: none;
+      color: var(--muted-text);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .history-item-del:hover {
+      color: #ffffff;
+      background: #1d2028;
+    }
+
+    .chat-log {
+      margin-top: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 150px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-bubble {
+      padding: 10px 13px;
+      border-radius: 13px;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 92%;
+      white-space: pre-wrap;
+      text-align: right;
+    }
+
+    .chat-bubble.user {
+      background: #222630;
+      color: #ffffff;
+      align-self: flex-start;
+    }
+
+    .chat-bubble.ai {
+      background: #12141a;
+      color: #e5e7eb;
+      border: 1px solid #262a33;
+      align-self: flex-end;
+    }
+
+    .attach-sheet {
+      display: none;
+      margin-top: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 10px;
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .attach-sheet.open {
+      display: flex;
+    }
+
+    .attach-option {
+      background: var(--surface-bg);
+      border: 1px solid #262a34;
+      border-radius: 14px;
+      padding: 12px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .attached-badge {
+      display: none;
+      margin-top: 8px;
+      background: var(--surface-bg);
+      border: 1px dashed #3a3f4b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #d6dbe2;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .attached-badge.show {
+      display: flex;
+    }
+
+    .composer-card {
+      margin-top: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 10px 12px;
+    }
+
+    .composer-card textarea {
+      border: none;
+      background: transparent;
+      margin: 0;
+      padding: 4px 2px 8px;
+      resize: none;
+      font-size: 13.5px;
+    }
+
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .composer-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .send-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .voice-mini-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #323742;
+      background: #1a1d24;
+      color: #ffffff;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .study-board-card {
+      display: none;
+      margin-top: 12px;
+      background: var(--card-bg);
+      border: 1px solid #343844;
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .study-board-card.open {
+      display: block;
+    }
+
+    .study-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .board-notes-list {
+      background: var(--surface-bg);
+      border: 1px solid #222630;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #eef1f5;
+      white-space: pre-wrap;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    #studyBoardCanvas {
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      border: 1px solid #282c36;
+      background: #050608;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .student-msg {
+      background: #0c0d10;
+      border: 1px solid #22252b;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #d6dbe2;
+      white-space: pre-line;
+    }
+
+    .settings-panel {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      height: 100%;
+      background: #050506;
+      border-left: 1px solid #2a2d32;
+      z-index: 200;
+      padding: 20px;
+      text-align: right;
+      overflow-y: auto;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-action-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-logout-account {
+      border: 1px solid #4a262a;
+      background: #14090b;
+      color: #ff9ea6;
+    }
+
+    .btn-exit-app {
+      border: 1px solid #343840;
+      background: #101216;
+      color: #ffffff;
+    }
+
+    .confirm-box {
+      background: #0d0e11;
+      border: 1px solid #2c3038;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-yes {
+      background: #ffffff;
+      color: #000000;
+      border: none;
+    }
+
+    .btn-no {
+      background: transparent;
+      color: #d6dbe2;
+      border: 1px solid #383c43;
+    }
+
+    .timer-circle {
+      width: 210px;
+      height: 210px;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-circle b {
+      font-size: 40px;
+    }
+
+    .custom-duration-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1d2026;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      background: #0b0c0f;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      z-index: 99;
+      margin: auto;
+    }
+
+    .bottom-nav button {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9aa0a8;
+      cursor: pointer;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bottom-nav button.active {
+      background: #171a22;
+      color: #ffffff;
+      font-weight: 700;
+      border-color: #343844;
+    }
+
+    .screen, .top-bar, .bottom-nav {
+      max-width: 460px;
+    }
+
+    @media (min-width: 461px) and (max-width: 900px) {
+      .screen, .top-bar, .bottom-nav {
+        max-width: 720px;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .screen, .top-bar, .bottom-nav {
+        max-width: 920px;
+      }
+    }
+
+    #lakeScreen {
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #lakeScreen .card {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    #lakeCanvas {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+      display: block;
+      background: #3a3f45;
+      border-top: 1px solid #2a2d32;
+      border-bottom: 1px solid #2a2d32;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    @media (min-width: 461px) {
+      #lakeCanvas {
+        aspect-ratio: 16 / 10;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand-title">ضي</span>
+    <button type="button" class="icon-btn" onclick="toggleSettings()" aria-label="الإعدادات">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div id="settingsPanel" class="settings-panel">
+    <button type="button" class="icon-btn" onclick="toggleSettings()" aria-label="إغلاق">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 style="margin-top:12px;">الإعدادات</h3>
+    <p>حسابك: <b id="settingsName" style="color:#fff;">-</b></p>
+    <p style="font-size:12px;">سمكتك ودقائقك محفوظة.</p>
+    <hr style="border-color:#1e2024; margin-top:12px;">
+    <p id="timeModeText" style="font-size:13px;"></p>
+    <div id="accountsList"></div>
+
+    <hr style="border-color:#1e2024; margin-top:16px;">
+    <button type="button" class="settings-action-btn btn-logout-account" onclick="askLogoutAccount()">
+      تسجيل خروج من الحساب
+    </button>
+
+    <div id="logoutConfirmBox" class="confirm-box" style="display:none;">
+      <p>هل فعلاً عايز تسيب حسابك؟</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-yes" onclick="confirmLogoutAccount(true)">اه</button>
+        <button type="button" class="btn-no" onclick="confirmLogoutAccount(false)">لأ</button>
+      </div>
+    </div>
+
+    <button type="button" class="settings-action-btn btn-exit-app" onclick="exitApplication()">
+      خروج من التطبيق
+    </button>
+  </div>
+
+  
+  
+
+  <!-- شاشة البداية -->
+  <div id="startScreen" class="screen active">
+    <div class="card center-card">
+      <h2>ضي</h2>
+      <p>كل واحد ليه سمكة في البحيرة وملف يتابع فيه مذاكرته</p>
+
+      <div id="exitNoticeBox" class="confirm-box" style="display:none; margin-bottom:12px;">
+        <p style="margin:0; color:#d6dbe2; font-weight:500;">تم الخروج من التطبيق. يمكنك إغلاق النافذة أو إدخال اليوزر نيم للدخول مجددًا.</p>
+      </div>
+
+      <div class="student-msg">عايز أقولك إن إلي عمل هذا التطبيق طالب غالبًا في سنك وكان من دفعة أولى ثانوي 2027، بنى الفكرة وسط ضغط وصعاب صحية وصراع عشان يكمل وهو بيحاول أنه يلتزم ويكمل. متستهونش بنفسك؛ الي بيتجاوز الصعب هيوصل لي مكانة مختلفة عن الشخص العادي، ف متستهونش ب طاقتك أبدًا تحت أي ظرف. ركّز على هدفك، واكتبه، وخلي أسبوعين كاملين كل تركيزك فيهم على أهدافك دي هتلاقي نفسك بتموت نفسك عشان تنجح وفعلاً هتحققه.</div>
+
+      <input type="text" id="nameInput" placeholder="اكتب اليوزر نيم (مثال: @nour_2027)" maxlength="24" autocomplete="username" dir="ltr">
+      <input type="text" id="stageStartInput" value="" placeholder="المرحلة أو التخصص">
+      <button class="btn-main" id="enterLakeBtn" type="button" onclick="enterLake()">ادخل البحيرة</button>
+      <p style="font-size:12px; margin-top:12px;">اليوزر نيم هيفضل محفوظ طول الوقت على جهازك ومع سمكتك في البحيرة</p>
+    </div>
+  </div>
+
+  <!-- ملفي -->
+  <div id="home" class="screen">
+    <h2 style="margin-bottom:2px;">حسابي</h2>
+    <p style="margin-bottom:14px;">ملفك وخياراتك الدراسية</p>
+
+    <div class="card">
+      <div class="profile-head">
+        <div class="profile-identity">
+          <div class="avatar-circle" id="avatarLetter">ض</div>
+          <div>
+            <h3 id="welcomeText" style="margin:0;">جاهز تبدأ مذاكرة؟</h3>
+            <p id="studentStageLabel">المرحلة الدراسية</p>
+            <span class="badge-pill" id="homeMyNumber">سمكة #1</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" onclick="toggleControlDrawer()" aria-label="تعديل الملف الدراسي">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </div>
+
+      <div id="controlDrawer" class="control-drawer">
+        <strong style="display:block; margin-bottom:6px; font-size:13px;">تحديث المرحلة أو التخصص</strong>
+        <div class="btn-row" style="margin-top:0;">
+          <input type="text" id="editStageInput" value="" autocomplete="off" placeholder="اكتب مرحلتك أو تخصصك" style="flex:1; margin-top:0;">
+          <button type="button" class="btn-inline-main" onclick="updateStudentStage()">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="list-row-btn" onclick="toggleControlDrawer()">
+      <div class="list-row-left">
+        <span class="icon-circle">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </span>
+        <div>
+          <strong style="display:block; font-size:14px;">الملف الدراسي</strong>
+          <span class="muted" style="font-size:12px;">بيانات تساعد ضي على تخصيص تجربتك.</span>
+        </div>
+      </div>
+      <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="card">
+      <h3>التقدم</h3>
+      <p>ملخص أدائك وتقدمك</p>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>الإجمالي</span>
+          <span id="studyProgressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="studyProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid-3">
+        <div class="metric-card">
+          <div class="metric-val" id="homeMinutes">0</div>
+          <div class="muted" style="font-size:11.5px;">دقائق المذاكرة</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="homeHoursText">0.0</div>
+          <div class="muted" style="font-size:11.5px;">إجمالي الساعات</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="homeCount">0</div>
+          <div class="muted" style="font-size:11.5px;">سمك البحيرة</div>
+        </div>
+      </div>
+
+      <div class="stat-box"><span>كلنا درسنا</span><b id="homeTotalMinutes">0 دقيقة</b></div>
+
+      <button class="btn-main" type="button" onclick="goToTimer()">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+        ابدأ جلسة مذاكرة
+      </button>
+    </div>
+  </div>
+
+  <!-- المؤقت -->
+  <div id="timerScreen" class="screen">
+    <div class="card center-card">
+      <h2>المؤقت</h2>
+      <p>تحكم كامل في وقت المذاكرة</p>
+
+      <div class="timer-circle">
+        <b id="timerText">25:00</b>
+        <span id="timerNameText" style="color:#9aa0a8; font-size:13px;">ركّز</span>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-outline" type="button" onclick="resetTimer()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          إعادة ضبط
+        </button>
+        <button class="btn-outline" type="button" onclick="pauseTimer()">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          إيقاف
+        </button>
+        <button class="btn-inline-main" type="button" onclick="startTimer()">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          ابدأ
+        </button>
+      </div>
+
+      <div class="custom-duration-box">
+        <span class="muted">ضبط وقت مخصص:</span>
+        <input type="number" id="customHrsInput" min="0" max="12" value="0">
+        <span class="muted">ساعة</span>
+        <input type="number" id="customMinsInput" min="0" max="59" value="25">
+        <span class="muted">دقيقة</span>
+        <button type="button" class="btn-outline" onclick="setCustomTimerDuration()">تطبيق</button>
+      </div>
+
+      <div class="stat-box"><span>درست</span><b id="myMinutesText">0 دقيقة</b></div>
+      <div class="stat-box"><span>إجمالي الساعات</span><b id="timerHoursText">0.0 ساعة</b></div>
+    </div>
+  </div>
+
+  <!-- البحيرة -->
+  <div id="lakeScreen" class="screen">
+    <div class="card center-card">
+      <h2>ضي — البحيرة</h2>
+      <canvas id="lakeCanvas" width="420" height="420"></canvas>
+
+      <div class="card" style="margin:12px; text-align:right;">
+        <h4>تحدي مذاكرة جماعي (من 2 إلى 100 سمكة)</h4>
+        <p>السمك يعوم بحرية في البحيرة بشكل طبيعي، وعند بدء التحدي: إذا كان المشاركون سمكتين يسبحان في حركة لا نهائية حتى انتهاء الوقت، وإذا كانوا من 3 إلى 100 سمكة يشكلون دائرة عملاقة مع إمكانية خروج أي سمكة وحفظ دقائقها في مجموعها.</p>
+        <div id="challengeOpponentsList" class="btn-row" style="margin-top:8px;"></div>
+        <div class="btn-row">
+          <input type="number" id="challengeHrsInput" min="0" max="12" value="0">
+          <span class="muted">ساعة</span>
+          <input type="number" id="challengeMinsInput" min="0" max="59" value="20">
+          <span class="muted">دقيقة</span>
+          <button type="button" class="btn-inline-main" onclick="sendFishChallenge()">إرسال التحدي</button>
+        </div>
+        <div id="challengeStatusBox" class="control-drawer" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="stat-box" id="flowerInfo" style="margin:12px; display:none;"></div>
+      <div class="stat-box" style="margin:12px 12px 0;"><span>معانا:</span><b id="totalFlowers">0 سمكة</b></div>
+      <div class="stat-box" style="margin:12px;"><span>التكبير:</span><b id="zoomText">100%</b></div>
+    </div>
+  </div>
+
+  
+
+  <!-- ترتيب السمك -->
+  <div id="rankScreen" class="screen">
+    <div class="card center-card">
+      <h2>ترتيب السمك</h2>
+      <p>مين ذاكر أكتر؟</p>
+      <div id="rankList"><p>لسه مفيش حد...</p></div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <div class="bottom-nav" id="bottomNav" style="display:none;">
+    <button type="button" onclick="show('home',this)" class="active">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>ملفي</span>
+    </button>
+    <button type="button" onclick="show('timerScreen',this)">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+      <span>المؤقت</span>
+    </button>
+    <button type="button" onclick="show('lakeScreen',this)">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M2 12c2-3 5-5 10-5 4 0 7 2 10 5-3 3-6 5-10 5-5 0-8-2-10-5Z"/><circle cx="15" cy="11" r="1"/></svg>
+      <span>البحيرة</span>
+    </button>
+    
+    <button type="button" onclick="show('rankScreen',this)">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>الترتيب</span>
+    </button>
+  </div>
+
+<script>
+let db = null;
+let lakeFishesRef = null;
+let lakeTotalMinutesRef = null;
+let challengesRef = null;
+let fbRef = () => null;
+let fbSet = () => Promise.resolve();
+let fbUpdate = () => Promise.resolve();
+let fbOnValue = () => {};
+let fbRemove = () => Promise.resolve();
+
+function ref(_db, path) {
+  return (_db && typeof fbRef === "function") ? fbRef(_db, path) : null;
+}
+function set(r, val) {
+  if (!r || typeof fbSet !== "function") return Promise.resolve();
+  return fbSet(r, val);
+}
+function update(r, val) {
+  if (!r || typeof fbUpdate !== "function") return Promise.resolve();
+  return fbUpdate(r, val);
+}
+function remove(r) {
+  if (!r || typeof fbRemove !== "function") return Promise.resolve();
+  return fbRemove(r);
+}
+function onValue(r, cb) {
+  if (!r || typeof fbOnValue !== "function") return;
+  fbOnValue(r, cb);
+}
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDaJ59LJdsebYAqr1W10cFcKm6m765JPn8",
+  authDomain: "daee-53bc5.firebaseapp.com",
+  databaseURL: "https://daee-53bc5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "daee-53bc5",
+  storageBucket: "daee-53bc5.firebasestorage.app",
+  messagingSenderId: "1065963330396",
+  appId: "1:1065963330396:web:f7edb82135b64005ebbf99",
+  measurementId: "G-P1L9G90RJ3"
+};
+
+function normalizeUsername(raw) {
+  let u = (raw || "").trim().replace(/\s+/g, "_");
+  if (!u) return "";
+  if (!u.startsWith("@")) u = "@" + u;
+  return u;
+}
+
+function makeFishKey(name) {
+  const u = normalizeUsername(name);
+  return encodeURIComponent(u.replace(/^@+/, ""));
+}
+
+let myName = "";
+let myStage = "";
+let myFlowerNumber = 0;
+let fishes = [];
+let myMinutes = 0;
+let totalMinutes = 0;
+
+let activeChallenge = null;
+let challengeTimerId = null;
+
+try {
+  const saved = localStorage.getItem("bahirtna_fog_users");
+  if (saved) fishes = JSON.parse(saved);
+
+  const savedMe = localStorage.getItem("bahirtna_fog_me");
+  if (savedMe) {
+    const me = JSON.parse(savedMe);
+    myName = me.name || "";
+    myStage = me.stage || "";
+    myFlowerNumber = me.number || 0;
+    myMinutes = me.minutes || 0;
+  }
+
+  const savedTotal = localStorage.getItem("bahirtna_fog_totalMinutes");
+  if (savedTotal) totalMinutes = parseInt(savedTotal, 10) || 0;
+} catch (e) {
+  fishes = [];
+}
+
+if (!Array.isArray(fishes)) fishes = [];
+
+fishes.forEach((f, idx) => {
+  if (typeof f.x !== "number" || Number.isNaN(f.x)) f.x = 210;
+  if (typeof f.y !== "number" || Number.isNaN(f.y)) f.y = 210;
+  if (typeof f.angle !== "number" || Number.isNaN(f.angle)) f.angle = Math.random() * Math.PI * 2;
+  if (!f.number) f.number = idx + 1;
+  if (!f.seed) f.seed = idx * 1.7 + Math.random() * 5;
+  if (!f.turnBias) f.turnBias = (idx % 2 === 0 ? 1 : -1) * 0.008;
+});
+
+function saveAll() {
+  try {
+    localStorage.setItem("bahirtna_fog_users", JSON.stringify(fishes));
+    localStorage.setItem("bahirtna_fog_me", JSON.stringify({
+      name: myName,
+      stage: myStage,
+      number: myFlowerNumber,
+      minutes: myMinutes
+    }));
+    localStorage.setItem("bahirtna_fog_totalMinutes", String(totalMinutes));
+  } catch (e) {}
+}
+
+function syncFishToFirebase(fish) {
+  if (!db || !fish || !fish.name) return;
+  const key = fish.key || makeFishKey(fish.name);
+  set(ref(db, `daee/lake/fishes/${key}`), {
+    key,
+    number: fish.number,
+    name: fish.name,
+    stage: myStage || fish.stage || "",
+    minutes: fish.minutes || 0,
+    x: Number((fish.x ?? 210).toFixed(2)),
+    y: Number((fish.y ?? 210).toFixed(2)),
+    angle: Number((fish.angle ?? 0).toFixed(4)),
+    seed: fish.seed || 1
+  }).catch(() => {});
+}
+
+function syncTotalMinutesToFirebase() {
+  if (!db || !lakeTotalMinutesRef) return;
+  set(lakeTotalMinutesRef, totalMinutes).catch(() => {});
+}
+
+function attachFirebaseListeners() {
+  onValue(lakeFishesRef, (snapshot) => {
+    const data = snapshot.val();
+    if (!data) {
+      if (!myName) {
+        fishes = [];
+        try { localStorage.setItem("bahirtna_fog_users", "[]"); } catch (e) {}
+        updateUI();
+        refreshChallengeOpponentOptions();
+        if (document.getElementById("rankScreen").classList.contains("active")) updateRank();
+      }
+      return;
+    }
+
+    const remoteList = Object.values(data);
+    if (remoteList.length === 0) return;
+
+    const currentByKey = new Map(fishes.map(f => [f.key || makeFishKey(f.name), f]));
+    const dedupedMap = new Map();
+    remoteList.forEach((rf, idx) => {
+      if (!rf || !rf.name) return;
+      const normName = normalizeUsername(rf.name);
+      const k = normName ? makeFishKey(normName) : (rf.key || `fish_${idx + 1}`);
+      const localF = currentByKey.get(k);
+      const isCurrentUser = Boolean(myName && normName === normalizeUsername(myName));
+      const incomingMins = isCurrentUser ? Math.max(rf.minutes || 0, myMinutes) : (rf.minutes || 0);
+
+      if (dedupedMap.has(k)) {
+        const existing = dedupedMap.get(k);
+        existing.minutes = Math.max(existing.minutes || 0, incomingMins);
+      } else {
+        dedupedMap.set(k, {
+          key: k,
+          number: dedupedMap.size + 1,
+          name: normName || rf.name,
+          stage: rf.stage || "",
+          minutes: incomingMins,
+          x: localF && typeof localF.x === "number" ? localF.x : (typeof rf.x === "number" ? rf.x : 210),
+          y: localF && typeof localF.y === "number" ? localF.y : (typeof rf.y === "number" ? rf.y : 210),
+          angle: localF && typeof localF.angle === "number" ? localF.angle : (typeof rf.angle === "number" ? rf.angle : 0),
+          seed: (localF && localF.seed) || rf.seed || (idx * 1.7 + 1),
+          turnBias: (localF && localF.turnBias) || (((idx % 2 === 0 ? 1 : -1) * 0.008))
+        });
+      }
+    });
+
+    const mergedFishes = Array.from(dedupedMap.values());
+    if (myName && !mergedFishes.some(f => normalizeUsername(f.name) === normalizeUsername(myName))) {
+      const localMine = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName));
+      if (localMine) {
+        localMine.number = mergedFishes.length + 1;
+        mergedFishes.push(localMine);
+      }
+    }
+    fishes = mergedFishes;
+
+    if (myName) {
+      const mine = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName));
+      if (mine) {
+        myFlowerNumber = mine.number;
+        myMinutes = Math.max(myMinutes || 0, mine.minutes || 0);
+        if (mine.stage && !myStage) {
+          myStage = mine.stage;
+        }
+      }
+    }
+
+    saveAll();
+    updateUI();
+    refreshChallengeOpponentOptions();
+    if (document.getElementById("rankScreen").classList.contains("active")) {
+      updateRank();
+    }
+  });
+
+  onValue(lakeTotalMinutesRef, (snapshot) => {
+    const val = snapshot.val();
+    if (typeof val === "number") {
+      totalMinutes = Math.max(val, totalMinutes);
+      saveAll();
+      updateUI();
+    }
+  });
+
+  onValue(challengesRef, (snapshot) => {
+    const all = snapshot.val();
+    if (!all || !myName) {
+      activeChallenge = null;
+      renderChallengeBox();
+      return;
+    }
+
+    const list = Object.values(all).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const mineChallenge = list.find(c => {
+      if (!c || c.status === "closed") return false;
+      const members = Array.isArray(c.participants)
+        ? c.participants
+        : [c.challenger, c.opponent].filter(Boolean);
+      return members.includes(myName);
+    });
+    activeChallenge = mineChallenge || null;
+    try {
+      if (activeChallenge) {
+        localStorage.setItem("daee_active_challenge_v1", JSON.stringify(activeChallenge));
+      } else {
+        localStorage.removeItem("daee_active_challenge_v1");
+      }
+    } catch (e) {}
+    syncActiveChallengeElapsedMinutes();
+    renderChallengeBox();
+  });
+}
+
+async function initFirebaseAsync() {
+  try {
+    const [appMod, dbMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+    ]);
+    fbRef = dbMod.ref;
+    fbSet = dbMod.set;
+    fbUpdate = dbMod.update;
+    fbRemove = dbMod.remove;
+    fbOnValue = dbMod.onValue;
+    const app = appMod.initializeApp(firebaseConfig);
+    db = dbMod.getDatabase(app);
+    lakeFishesRef = ref(db, "daee/lake/fishes");
+    lakeTotalMinutesRef = ref(db, "daee/lake/totalMinutes");
+    challengesRef = ref(db, "daee/lake/challenges");
+    attachFirebaseListeners();
+    if (myName) {
+      const mine = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName));
+      if (mine) syncFishToFirebase(mine);
+    }
+  } catch (e) {
+    // يعمل التطبيق محلياً بالكامل حتى لو تعذر تحميل Firebase
+  }
+}
+
+function isNightMode() {
+  const h = new Date().getHours();
+  return (h >= 19 || h < 5);
+}
+
+function getTimeLabel() {
+  return isNightMode() ? "ليل" : "نهار";
+}
+
+function saveAccount() {
+  if (!myName) return;
+  try {
+    const accs = JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]");
+    const idx = accs.findIndex(a => normalizeUsername(a.name) === normalizeUsername(myName));
+    const entry = { name: myName, number: myFlowerNumber, stage: myStage };
+    if (idx >= 0) {
+      accs[idx] = Object.assign({}, accs[idx], entry);
+    } else {
+      accs.push(entry);
+    }
+    localStorage.setItem("bahirtna_fog_accounts", JSON.stringify(accs));
+  } catch (e) {}
+}
+
+function toggleSettings() {
+  const p = document.getElementById("settingsPanel");
+  if (!p) return;
+  p.classList.toggle("open");
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if (confirmBox) confirmBox.style.display = "none";
+  document.getElementById("settingsName").innerText = myName || "ضيف";
+  document.getElementById("timeModeText").innerText = getTimeLabel();
+  const accListEl = document.getElementById("accountsList");
+  if (accListEl) {
+    const accs = (() => { try { return JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]"); } catch (e) { return []; } })();
+    accListEl.innerHTML = accs.map(a =>
+      `<div class="stat-box" style="cursor:pointer;" onclick="loginAs('${a.name.replace(/'/g, "\\'")}')"><span>${a.name}</span><span>سمكة #${a.number || 1}</span></div>`
+    ).join("");
+  }
+}
+
+function askLogoutAccount() {
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if (!confirmBox) return;
+  confirmBox.style.display = confirmBox.style.display === "none" ? "block" : "none";
+}
+
+function confirmLogoutAccount(confirmed) {
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if (confirmBox) confirmBox.style.display = "none";
+  if (!confirmed) return;
+
+  if (timerEndTimestamp) {
+    timerSeconds = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    awardElapsedStudyMinutes(timerSeconds);
+  }
+
+  const targetName = myName;
+  const targetNum = myFlowerNumber;
+
+  if (targetName || targetNum) {
+    const matchingFishes = fishes.filter(
+      f => (targetName && normalizeUsername(f.name) === normalizeUsername(targetName)) || (targetNum && f.number === targetNum)
+    );
+    fishes = fishes.filter(
+      f => !((targetName && normalizeUsername(f.name) === normalizeUsername(targetName)) || (targetNum && f.number === targetNum))
+    );
+    fishes.forEach((f, idx) => {
+      f.number = idx + 1;
+      syncFishToFirebase(f);
+    });
+
+    if (db) {
+      const keysToDelete = new Set();
+      if (targetName) keysToDelete.add(makeFishKey(targetName));
+      matchingFishes.forEach(mf => {
+        if (mf.key) keysToDelete.add(mf.key);
+        if (mf.name) keysToDelete.add(makeFishKey(mf.name));
+      });
+      keysToDelete.forEach(k => {
+        if (k) remove(ref(db, `daee/lake/fishes/${k}`)).catch(() => {});
+      });
+    }
+
+    try {
+      const accs = JSON.parse(localStorage.getItem("bahirtna_fog_accounts") || "[]");
+      const filteredAccs = accs.filter(a => normalizeUsername(a.name) !== normalizeUsername(targetName));
+      localStorage.setItem("bahirtna_fog_accounts", JSON.stringify(filteredAccs));
+    } catch (e) {}
+  }
+
+  syncTotalMinutesToFirebase();
+  myName = "";
+  myStage = "";
+  myFlowerNumber = 0;
+  myMinutes = 0;
+  fingerTarget.active = false;
+
+  try {
+    localStorage.removeItem("bahirtna_fog_me");
+    localStorage.removeItem("daee_active_challenge_v1");
+    localStorage.setItem("bahirtna_fog_users", JSON.stringify(fishes));
+    localStorage.setItem("bahirtna_fog_totalMinutes", String(totalMinutes));
+  } catch (e) {}
+
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if (exitNotice) exitNotice.style.display = "none";
+
+  const inp = document.getElementById("nameInput");
+  if (inp) inp.value = "";
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("startScreen").classList.add("active");
+  document.getElementById("bottomNav").style.display = "none";
+  document.getElementById("settingsPanel").classList.remove("open");
+  document.getElementById("settingsName").innerText = "ضيف";
+  updateUI();
+}
+
+function exitApplication() {
+  if (myName) {
+    const currentFish = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName) || f.number === myFlowerNumber);
+    if (currentFish) {
+      currentFish.minutes = Math.max(currentFish.minutes || 0, myMinutes || 0);
+      syncFishToFirebase(currentFish);
+    }
+    saveAccount();
+  }
+  saveAll();
+
+  document.getElementById("settingsPanel").classList.remove("open");
+  const confirmBox = document.getElementById("logoutConfirmBox");
+  if (confirmBox) confirmBox.style.display = "none";
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("startScreen").classList.add("active");
+  document.getElementById("bottomNav").style.display = "none";
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if (exitNotice) exitNotice.style.display = "block";
+}
+
+function loginAs(name) {
+  enterLake(name);
+  const p = document.getElementById("settingsPanel");
+  if (p) p.classList.remove("open");
+}
+
+function show(id, btn) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  if (id === "rankScreen") updateRank();
+  if (id === "home") updateUI();
+  if (id === "lakeScreen") refreshChallengeOpponentOptions();
+}
+
+function goToLake() {
+  show("lakeScreen", document.querySelectorAll(".bottom-nav button")[2]);
+}
+
+function goToTimer() {
+  show("timerScreen", document.querySelectorAll(".bottom-nav button")[1]);
+}
+
+function toggleControlDrawer() {
+  const drawer = document.getElementById("controlDrawer");
+  if (!drawer) return;
+  const isOpening = !drawer.classList.contains("open");
+  drawer.classList.toggle("open");
+  const inp = document.getElementById("editStageInput");
+  if (inp) {
+    inp.value = myStage || "";
+    if (isOpening) inp.focus();
+  }
+}
+
+function updateStudentStage() {
+  const inp = document.getElementById("editStageInput");
+  const val = (inp ? inp.value : "").trim();
+  if (!val) {
+    alert("اكتب مرحلتك الدراسية أولًا.");
+    return;
+  }
+  myStage = val;
+
+  if (!myName) {
+    myName = "@طالب";
+    if (!myFlowerNumber) {
+      myFlowerNumber = fishes.length + 1;
+    }
+    let mine = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName) || f.number === myFlowerNumber);
+    if (!mine) {
+      mine = {
+        key: makeFishKey(myName),
+        number: myFlowerNumber,
+        name: myName,
+        stage: myStage,
+        minutes: myMinutes || 0,
+        x: 210,
+        y: 210,
+        angle: Math.random() * Math.PI * 2,
+        seed: Math.random() * 10
+      };
+      fishes.push(mine);
+    } else {
+      mine.stage = myStage;
+    }
+    saveAccount();
+    syncFishToFirebase(mine);
+  } else {
+    const mine = fishes.find(f => normalizeUsername(f.name) === normalizeUsername(myName) || f.number === myFlowerNumber);
+    if (mine) {
+      mine.stage = myStage;
+      syncFishToFirebase(mine);
+    }
+    saveAccount();
+  }
+
+  if (inp) inp.value = "";
+  saveAll();
+  updateUI();
+  const drawer = document.getElementById("controlDrawer");
+  if (drawer) drawer.classList.remove("open");
+}
+
+function enterLake(forcedName = "") {
+  const inp = document.getElementById("nameInput");
+  const stageInp = document.getElementById("stageStartInput");
+  const isFromSavedAccount = typeof forcedName === "string" && forcedName.trim().length > 0;
+  const rawVal = isFromSavedAccount
+    ? forcedName.trim()
+    : ((inp && inp.value.trim()) || "");
+
+  if (!rawVal) {
+    alert("اكتب اليوزر نيم أولًا للدخول إلى البحيرة");
+    if (inp) inp.focus();
+    return;
+  }
+
+  const handleVal = normalizeUsername(rawVal);
+  if (!handleVal || handleVal === "@") {
+    alert("اكتب يوزر نيم صحيح أولًا.");
+    if (inp) inp.focus();
+    return;
+  }
+
+  const existingMatch = fishes.find(f => normalizeUsername(f.name) === handleVal);
+  const typedStage = stageInp ? stageInp.value.trim() : "";
+
+  myName = existingMatch ? normalizeUsername(existingMatch.name) : handleVal;
+  myStage = typedStage || (existingMatch && existingMatch.stage ? existingMatch.stage : myStage || "");
+  if (stageInp) stageInp.value = "";
+
+  let targetFish = null;
+  if (existingMatch) {
+    existingMatch.name = myName;
+    if (myStage) existingMatch.stage = myStage;
+    myFlowerNumber = existingMatch.number || (fishes.indexOf(existingMatch) + 1);
+    existingMatch.number = myFlowerNumber;
+    myMinutes = Math.max(myMinutes || 0, existingMatch.minutes || 0);
+    existingMatch.minutes = myMinutes;
+    targetFish = existingMatch;
+  } else {
+    const newNum = fishes.length + 1;
+    const { worldScale } = getLakeScaleForCount(newNum);
+    const wSize = 420 * worldScale;
+    targetFish = {
+      key: makeFishKey(myName),
+      number: newNum,
+      name: myName,
+      stage: myStage,
+      minutes: myMinutes || 0,
+      x: wSize * (0.25 + Math.random() * 0.5),
+      y: wSize * (0.25 + Math.random() * 0.5),
+      angle: Math.random() * Math.PI * 2,
+      seed: Math.random() * 10,
+      turnBias: (newNum % 2 === 0 ? 1 : -1) * 0.008
+    };
+    fishes.push(targetFish);
+    myFlowerNumber = newNum;
+  }
+
+  saveAll();
+  saveAccount();
+  syncFishToFirebase(targetFish);
+
+  const exitNotice = document.getElementById("exitNoticeBox");
+  if (exitNotice) exitNotice.style.display = "none";
+
+  const startEl = document.getElementById("startScreen");
+  const homeEl = document.getElementById("home");
+  const navEl = document.getElementById("bottomNav");
+  if (startEl) startEl.classList.remove("active");
+  if (homeEl) homeEl.classList.add("active");
+  if (navEl) navEl.style.display = "flex";
+
+  document.querySelectorAll(".bottom-nav button").forEach((b, i) => {
+    b.classList.toggle("active", i === 0);
+  });
+
+  updateUI();
+  refreshChallengeOpponentOptions();
+}
+
+function updateUI() {
+  const displayName = myName || "ضيف";
+  const welcomeEl = document.getElementById("welcomeText");
+  if (welcomeEl) welcomeEl.innerText = myName ? myName : "جاهز تبدأ مذاكرة؟";
+
+  const initial = (displayName.replace(/^@+/, "").trim()[0] || "ض").toUpperCase();
+  const avatarEl = document.getElementById("avatarLetter");
+  if (avatarEl) avatarEl.innerText = initial;
+
+  const stageLabelEl = document.getElementById("studentStageLabel");
+  if (stageLabelEl) {
+    stageLabelEl.innerText = myStage || "";
+    stageLabelEl.style.display = myStage ? "block" : "none";
+  }
+
+  const editStageEl = document.getElementById("editStageInput");
+  if (editStageEl && !document.getElementById("controlDrawer")?.classList.contains("open")) {
+    editStageEl.value = "";
+  }
+
+  const hoursVal = (myMinutes / 60).toFixed(1);
+  const progressPct = Math.min(100, Math.round((myMinutes / 600) * 100));
+
+  const homeHoursEl = document.getElementById("homeHoursText");
+  if (homeHoursEl) homeHoursEl.innerText = hoursVal;
+
+  const timerHoursEl = document.getElementById("timerHoursText");
+  if (timerHoursEl) timerHoursEl.innerText = `${hoursVal} ساعة`;
+
+  const pctEl = document.getElementById("studyProgressPercent");
+  if (pctEl) pctEl.innerText = `${progressPct}%`;
+
+  const fillEl = document.getElementById("studyProgressFill");
+  if (fillEl) fillEl.style.width = `${progressPct}%`;
+
+  const homeCountEl = document.getElementById("homeCount");
+  if (homeCountEl) homeCountEl.innerText = String(fishes.length);
+
+  const totalFlowersEl = document.getElementById("totalFlowers");
+  if (totalFlowersEl) totalFlowersEl.innerText = fishes.length + " سمكة";
+
+  const myNumEl = document.getElementById("homeMyNumber");
+  if (myNumEl) myNumEl.innerText = myFlowerNumber > 0 ? `سمكة #${myFlowerNumber}` : "حساب";
+
+  const homeMinsEl = document.getElementById("homeMinutes");
+  if (homeMinsEl) homeMinsEl.innerText = String(myMinutes);
+
+  const homeTotalMinsEl = document.getElementById("homeTotalMinutes");
+  if (homeTotalMinsEl) homeTotalMinsEl.innerText = totalMinutes + " دقيقة";
+
+  const myMinsTextEl = document.getElementById("myMinutesText");
+  if (myMinsTextEl) myMinsTextEl.innerText = myMinutes + " دقيقة";
+}
+
+let customSessionSeconds = 25 * 60;
+let timerSeconds = customSessionSeconds;
+let timerInterval = null;
+let timerEndTimestamp = null;
+let timerPausedRemaining = null;
+let lastCompletedMinuteMark = customSessionSeconds;
+
+function persistTimerState() {
+  try {
+    localStorage.setItem("daee_timer_state_v1", JSON.stringify({
+      customSessionSeconds,
+      timerSeconds,
+      timerEndTimestamp,
+      timerPausedRemaining,
+      lastCompletedMinuteMark,
+      isRunning: Boolean(timerInterval && timerEndTimestamp)
+    }));
+  } catch (e) {}
+}
+
+function restoreTimerState() {
+  try {
+    const raw = localStorage.getItem("daee_timer_state_v1");
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    if (!st) return;
+    customSessionSeconds = Math.max(60, parseInt(st.customSessionSeconds, 10) || (25 * 60));
+    lastCompletedMinuteMark = Math.min(customSessionSeconds, Math.max(0, parseInt(st.lastCompletedMinuteMark, 10) || customSessionSeconds));
+
+    if (st.isRunning && st.timerEndTimestamp) {
+      const rem = Math.max(0, Math.ceil((st.timerEndTimestamp - Date.now()) / 1000));
+      timerSeconds = rem;
+      document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+      awardElapsedStudyMinutes(rem);
+      if (rem > 0) {
+        timerEndTimestamp = st.timerEndTimestamp;
+        timerPausedRemaining = null;
+        document.getElementById("timerNameText").innerText = "ركّز";
+        clearInterval(timerInterval);
+        timerInterval = setInterval(tickTimer, 500);
+      } else {
+        resetTimer();
+      }
+    } else if (typeof st.timerPausedRemaining === "number" && st.timerPausedRemaining > 0 && st.timerPausedRemaining < customSessionSeconds) {
+      timerPausedRemaining = st.timerPausedRemaining;
+      timerSeconds = st.timerPausedRemaining;
+      document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+      document.getElementById("timerNameText").innerText = "متوقف مؤقتًا";
+    } else {
+      timerSeconds = customSessionSeconds;
+      document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+    }
+  } catch (e) {}
+}
+
+function formatTimer(sec) {
+  const safeSec = Math.max(0, Math.floor(sec));
+  const hrs = Math.floor(safeSec / 3600);
+  const mins = Math.floor((safeSec % 3600) / 60);
+  const secs = safeSec % 60;
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function setCustomTimerDuration() {
+  const hrs = Math.max(0, parseInt(document.getElementById("customHrsInput").value || "0", 10));
+  const mins = Math.max(0, Math.min(59, parseInt(document.getElementById("customMinsInput").value || "0", 10)));
+  const totalSec = hrs * 3600 + mins * 60;
+  if (totalSec <= 0) return;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndTimestamp = null;
+  timerPausedRemaining = null;
+  customSessionSeconds = totalSec;
+  timerSeconds = totalSec;
+  lastCompletedMinuteMark = totalSec;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+  document.getElementById("timerNameText").innerText = "تم ضبط الوقت";
+  persistTimerState();
+}
+
+function addStudyMinutesToTotals(deltaMinutes) {
+  const minsToAdd = Math.max(0, Math.floor(Number(deltaMinutes) || 0));
+  if (minsToAdd <= 0) return;
+
+  myMinutes = Math.max(0, (myMinutes || 0) + minsToAdd);
+  totalMinutes = Math.max(0, (totalMinutes || 0) + minsToAdd);
+
+  if (activeChallenge && activeChallenge.status === "accepted" && myName) {
+    const challengeKey = activeChallenge.id;
+    const pKey = makeFishKey(myName);
+    const currentVal =
+      (activeChallenge.participantMinutes && activeChallenge.participantMinutes[pKey]) ||
+      (activeChallenge.challenger === myName ? (activeChallenge.challengerMinutes || 0) : (activeChallenge.opponentMinutes || 0));
+    const updatedTotal = currentVal + minsToAdd;
+    if (!activeChallenge.participantMinutes) activeChallenge.participantMinutes = {};
+    activeChallenge.participantMinutes[pKey] = updatedTotal;
+    if (activeChallenge.challenger === myName) activeChallenge.challengerMinutes = updatedTotal;
+    if (activeChallenge.opponent === myName) activeChallenge.opponentMinutes = updatedTotal;
+
+    const patch = {
+      [`participantMinutes/${pKey}`]: updatedTotal
+    };
+    if (activeChallenge.challenger === myName) patch.challengerMinutes = updatedTotal;
+    if (activeChallenge.opponent === myName) patch.opponentMinutes = updatedTotal;
+    update(ref(db, `daee/lake/challenges/${challengeKey}`), patch).catch(() => {});
+    try { localStorage.setItem("daee_active_challenge_v1", JSON.stringify(activeChallenge)); } catch (e) {}
+  }
+
+  const myFish = fishes.find(f => (myName && f.name === myName) || (myFlowerNumber && f.number === myFlowerNumber));
+  if (myFish) {
+    myFish.minutes = myMinutes;
+    syncFishToFirebase(myFish);
+  }
+  syncTotalMinutesToFirebase();
+  saveAll();
+  updateUI();
+  persistTimerState();
+}
+
+function awardElapsedStudyMinutes(remainingSec) {
+  const elapsedTotalSec = Math.max(0, customSessionSeconds - remainingSec);
+  const completedMinutes = Math.floor(elapsedTotalSec / 60);
+  const previouslyAwardedMinutes = Math.floor((customSessionSeconds - lastCompletedMinuteMark) / 60);
+  const newMinutes = completedMinutes - previouslyAwardedMinutes;
+
+  if (newMinutes > 0) {
+    lastCompletedMinuteMark = customSessionSeconds - (completedMinutes * 60);
+    addStudyMinutesToTotals(newMinutes);
+  }
+}
+
+function syncActiveChallengeElapsedMinutes() {
+  if (!activeChallenge || activeChallenge.status !== "accepted" || !myName) return;
+  if (!activeChallenge.startedAt) return;
+  const now = Date.now();
+  const effectiveNow = activeChallenge.endsAt ? Math.min(now, activeChallenge.endsAt) : now;
+  const elapsedMins = Math.max(0, Math.floor((effectiveNow - activeChallenge.startedAt) / 60000));
+  const pKey = makeFishKey(myName);
+  const prevRecorded =
+    (activeChallenge.participantMinutes && activeChallenge.participantMinutes[pKey]) ||
+    (activeChallenge.challenger === myName ? (activeChallenge.challengerMinutes || 0) : (activeChallenge.opponentMinutes || 0));
+
+  if (elapsedMins > prevRecorded) {
+    const delta = elapsedMins - prevRecorded;
+    if (!activeChallenge.participantMinutes) activeChallenge.participantMinutes = {};
+    activeChallenge.participantMinutes[pKey] = elapsedMins;
+    if (activeChallenge.challenger === myName) activeChallenge.challengerMinutes = elapsedMins;
+    if (activeChallenge.opponent === myName) activeChallenge.opponentMinutes = elapsedMins;
+    addStudyMinutesToTotals(delta);
+  }
+}
+
+function tickTimer() {
+  if (!timerEndTimestamp) return;
+  const now = Date.now();
+  const rem = Math.max(0, Math.ceil((timerEndTimestamp - now) / 1000));
+  timerSeconds = rem;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+
+  awardElapsedStudyMinutes(rem);
+
+  if (rem <= 0) {
+    pauseTimer();
+    timerSeconds = customSessionSeconds;
+    lastCompletedMinuteMark = customSessionSeconds;
+    document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+    document.getElementById("timerNameText").innerText = "انتهت الجلسة";
+  }
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  document.getElementById("timerNameText").innerText = "ركّز";
+  if (timerSeconds === customSessionSeconds) {
+    lastCompletedMinuteMark = customSessionSeconds;
+  }
+  timerPausedRemaining = null;
+  timerEndTimestamp = Date.now() + timerSeconds * 1000;
+  persistTimerState();
+  tickTimer();
+  timerInterval = setInterval(tickTimer, 500);
+}
+
+function pauseTimer() {
+  if (timerEndTimestamp) {
+    timerSeconds = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    awardElapsedStudyMinutes(timerSeconds);
+  }
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndTimestamp = null;
+  timerPausedRemaining = timerSeconds;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+  document.getElementById("timerNameText").innerText = "متوقف مؤقتًا";
+  persistTimerState();
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndTimestamp = null;
+  timerPausedRemaining = null;
+  timerSeconds = customSessionSeconds;
+  lastCompletedMinuteMark = customSessionSeconds;
+  document.getElementById("timerText").innerText = formatTimer(timerSeconds);
+  document.getElementById("timerNameText").innerText = "ركّز";
+  persistTimerState();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && timerInterval && timerEndTimestamp) {
+    tickTimer();
+  }
+});
+
+function refreshChallengeOpponentOptions() {
+  const container = document.getElementById("challengeOpponentsList");
+  if (!container) return;
+
+  const previouslyChecked = new Set(
+    Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(el => el.value)
+  );
+
+  const others = fishes.filter(f => f.name && f.name !== myName);
+  if (others.length === 0) {
+    container.innerHTML = `<span class="muted">لا يوجد منافسون آخرون متاحون حالياً في البحيرة.</span>`;
+    return;
+  }
+
+  container.innerHTML = others.map(f => {
+    const checkedAttr = previouslyChecked.has(f.name) ? "checked" : "";
+    return `
+      <label class="btn-outline" style="cursor:pointer; user-select:none;">
+        <input type="checkbox" value="${f.name}" ${checkedAttr} onchange="enforceChallengeSelectionLimit(this)" style="width:auto; margin:0;">
+        <span>${f.name} (#${f.number})</span>
+      </label>
+    `;
+  }).join("");
+}
+
+function enforceChallengeSelectionLimit(changedCheckbox) {
+  const container = document.getElementById("challengeOpponentsList");
+  if (!container) return;
+  const checked = Array.from(container.querySelectorAll('input[type="checkbox"]:checked'));
+  if (checked.length > 99 && changedCheckbox) {
+    changedCheckbox.checked = false;
+    alert("الحد الأقصى للتحدي هو 100 سمكة إجمالاً (أنت + حتى 99 منافساً).");
+  }
+}
+
+function getChallengeParticipants(c) {
+  if (!c) return [];
+  if (Array.isArray(c.participants) && c.participants.length > 0) {
+    return c.participants.slice(0, 100);
+  }
+  return [c.challenger, c.opponent].filter(Boolean).slice(0, 100);
+}
+
+function sendFishChallenge() {
+  if (!myName) {
+    alert("سجّل دخولك أولاً.");
+    return;
+  }
+
+  const container = document.getElementById("challengeOpponentsList");
+  const selectedOpponents = container
+    ? Array.from(container.querySelectorAll('input[type="checkbox"]:checked'))
+        .map(el => el.value)
+        .filter(name => name && name !== myName)
+    : [];
+
+  if (selectedOpponents.length < 1) {
+    alert("اختر سمكة منافسة واحدة على الأقل (حتى 99 منافساً).");
+    return;
+  }
+  if (selectedOpponents.length > 99) {
+    alert("يمكن اختيار 99 منافساً كحد أقصى ليصبح المجموع 100 سمكة.");
+    return;
+  }
+
+  const hrs = Math.max(0, parseInt(document.getElementById("challengeHrsInput")?.value || "0", 10));
+  const mins = Math.max(0, Math.min(59, parseInt(document.getElementById("challengeMinsInput")?.value || "0", 10)));
+  const durationSeconds = hrs * 3600 + mins * 60;
+  if (durationSeconds <= 0) {
+    alert("اضبط مدة التحدي بالساعة أو الدقيقة أولاً.");
+    return;
+  }
+
+  const participants = [myName, ...selectedOpponents];
+  const responses = { [myName]: "accepted" };
+  const participantMinutes = {};
+  participants.forEach(p => {
+    if (p !== myName) responses[p] = "pending";
+    participantMinutes[makeFishKey(p)] = 0;
+  });
+
+  const challengeId = `group_${makeFishKey(myName)}_${Date.now()}`;
+  const payload = {
+    id: challengeId,
+    challenger: myName,
+    opponent: selectedOpponents[0],
+    participants,
+    responses,
+    participantMinutes,
+    durationSeconds,
+    status: "pending",
+    challengerMinutes: 0,
+    opponentMinutes: 0,
+    createdAt: Date.now()
+  };
+
+  set(ref(db, `daee/lake/challenges/${challengeId}`), payload).catch(() => {});
+}
+
+function respondToChallenge(accept) {
+  if (!activeChallenge || !myName) return;
+  const members = getChallengeParticipants(activeChallenge);
+  if (!members.includes(myName) || activeChallenge.challenger === myName) return;
+
+  const challengeId = activeChallenge.id;
+  const nextResponses = Object.assign({}, activeChallenge.responses || {}, {
+    [myName]: accept ? "accepted" : "left"
+  });
+
+  const invitedOthers = members.filter(m => m !== activeChallenge.challenger);
+  const acceptedOthers = invitedOthers.filter(m => nextResponses[m] === "accepted");
+  const allRejectedOrLeft = invitedOthers.length > 0 && invitedOthers.every(m => nextResponses[m] === "rejected" || nextResponses[m] === "left");
+
+  if (allRejectedOrLeft) {
+    update(ref(db, `daee/lake/challenges/${challengeId}`), {
+      responses: nextResponses,
+      status: "rejected"
+    }).catch(() => {});
+    return;
+  }
+
+  if (acceptedOthers.length >= 1) {
+    const now = Date.now();
+    const patch = {
+      responses: nextResponses,
+      status: "accepted"
+    };
+    if (!activeChallenge.startedAt) {
+      patch.startedAt = now;
+      patch.endsAt = now + (activeChallenge.durationSeconds || 1500) * 1000;
+    }
+    update(ref(db, `daee/lake/challenges/${challengeId}`), patch).catch(() => {});
+    return;
+  }
+
+  update(ref(db, `daee/lake/challenges/${challengeId}`), {
+    responses: nextResponses
+  }).catch(() => {});
+}
+
+function leaveChallenge() {
+  if (!activeChallenge || !myName) return;
+
+  if (timerEndTimestamp) {
+    timerSeconds = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    awardElapsedStudyMinutes(timerSeconds);
+  }
+  const myFish = fishes.find(f => f.name === myName || f.number === myFlowerNumber);
+  if (myFish) {
+    myFish.minutes = Math.max(myFish.minutes || 0, myMinutes || 0);
+    syncFishToFirebase(myFish);
+  }
+  syncTotalMinutesToFirebase();
+  saveAll();
+  updateUI();
+
+  const challengeId = activeChallenge.id;
+  const members = getChallengeParticipants(activeChallenge);
+  const nextResponses = Object.assign({}, activeChallenge.responses || {}, {
+    [myName]: "left"
+  });
+
+  if (activeChallenge.challenger === myName) {
+    update(ref(db, `daee/lake/challenges/${challengeId}`), {
+      responses: nextResponses,
+      status: "closed"
+    }).catch(() => {});
+    return;
+  }
+
+  const remainingActive = members.filter(m => {
+    if (m === activeChallenge.challenger) return nextResponses[m] !== "left";
+    return nextResponses[m] === "accepted";
+  });
+
+  if (remainingActive.length < 2) {
+    update(ref(db, `daee/lake/challenges/${challengeId}`), {
+      responses: nextResponses,
+      status: "closed"
+    }).catch(() => {});
+  } else {
+    update(ref(db, `daee/lake/challenges/${challengeId}`), {
+      responses: nextResponses
+    }).catch(() => {});
+  }
+}
+
+function closeChallengeBanner() {
+  if (!activeChallenge) return;
+  update(ref(db, `daee/lake/challenges/${activeChallenge.id}`), {
+    status: "closed"
+  }).catch(() => {});
+}
+
+function renderChallengeBox() {
+  const box = document.getElementById("challengeStatusBox");
+  if (!box) return;
+
+  if (challengeTimerId) {
+    clearInterval(challengeTimerId);
+    challengeTimerId = null;
+  }
+
+  if (!activeChallenge || !myName) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+
+  box.style.display = "block";
+  const c = activeChallenge;
+  const members = getChallengeParticipants(c);
+  const myResponse = (c.responses && c.responses[myName]) || (c.challenger === myName ? "accepted" : "pending");
+  const durationLabel = formatTimer(c.durationSeconds || 0);
+
+  const activeMembers = members.filter(m => {
+    const st = (c.responses && c.responses[m]) || (m === c.challenger ? "accepted" : "pending");
+    return st === "accepted";
+  });
+
+  const scoresHtml = members.map(name => {
+    const mins =
+      (c.participantMinutes && c.participantMinutes[makeFishKey(name)]) ??
+      (name === c.challenger ? (c.challengerMinutes || 0) : (c.opponentMinutes || 0));
+    const st = (c.responses && c.responses[name]) || (name === c.challenger ? "accepted" : "pending");
+    const stLabel = st === "accepted" ? "داخل التحدي" : (st === "left" ? "خرج (دقائقه محفوظة)" : (st === "rejected" ? "رفض" : "بانتظار الرد"));
+    return `<div><b>${name}</b> (${stLabel}): <b>${mins || 0} د</b></div>`;
+  }).join("");
+
+  if (c.status === "pending") {
+    if (myName !== c.challenger && myResponse === "pending") {
+      box.innerHTML = `
+        <div><strong>دعوة تحدي مذاكرة (${members.length} سمكات)</strong> — عرض من <b>${c.challenger}</b> بمدة مؤقت <b>${durationLabel}</b>.</div>
+        <div style="margin-top:6px; font-size:12.5px;">المشاركون: ${members.join("، ")}</div>
+        <div class="btn-row">
+          <button type="button" class="btn-inline-main" onclick="respondToChallenge(true)">قبول التحدي</button>
+          <button type="button" class="btn-outline" onclick="respondToChallenge(false)">رفض العرض</button>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div>تم إرسال التحدي (${members.length} سمكات) بمدة <b>${durationLabel}</b> — بانتظار موافقة المنافسين...</div>
+        <div style="margin-top:6px; font-size:12.5px;">${members.join("، ")}</div>
+        <div class="btn-row">
+          <button type="button" class="btn-outline" onclick="closeChallengeBanner()">إلغاء العرض</button>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (c.status === "rejected") {
+    box.innerHTML = `
+      <div>تم رفض عرض التحدي (${durationLabel}) بين ${members.join(" و ")}.</div>
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="closeChallengeBanner()">إغلاق</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (c.status === "accepted") {
+    const modeDesc = activeMembers.length === 2
+      ? "حركة لا نهائية للسمكتين حتى انتهاء الوقت"
+      : `دائرة عملاقة (${activeMembers.length} سمكات) — يمكن لأي سمكة الخروج مع حفظ دقائقها`;
+
+    const updateCountdownText = () => {
+      const remSec = Math.max(0, Math.ceil(((c.endsAt || Date.now()) - Date.now()) / 1000));
+      const clockEl = document.getElementById("liveChallengeClock");
+      if (clockEl) clockEl.innerText = formatTimer(remSec);
+      if (remSec <= 0) {
+        if (challengeTimerId) {
+          clearInterval(challengeTimerId);
+          challengeTimerId = null;
+        }
+        update(ref(db, `daee/lake/challenges/${c.id}`), { status: "closed" }).catch(() => {});
+      }
+    };
+
+    box.innerHTML = `
+      <div><strong>التحدي جارٍ:</strong> ${modeDesc}</div>
+      <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px; font-size:12.5px;">${scoresHtml}</div>
+      <div style="margin-top:6px;">الوقت المتبقي: <b id="liveChallengeClock">${durationLabel}</b></div>
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="goToTimer()">فتح المؤقت</button>
+        ${myResponse === "accepted" ? `<button type="button" class="btn-outline" onclick="leaveChallenge()">خروج من التحدي</button>` : ""}
+        <button type="button" class="btn-outline" onclick="closeChallengeBanner()">إنهاء التحدي</button>
+      </div>
+    `;
+    updateCountdownText();
+    challengeTimerId = setInterval(updateCountdownText, 1000);
+  }
+}
+
+function updateRank() {
+  const list = document.getElementById("rankList");
+  if (!list) return;
+  if (fishes.length === 0) {
+    list.innerHTML = "<p>لا يوجد مستخدمون بعد</p>";
+    return;
+  }
+  const sorted = [...fishes].sort((a, b) => (b.minutes || 0) - (a.minutes || 0));
+  list.innerHTML = sorted.map((f, i) => {
+    const isMe = f.name === myName;
+    return `
+      <div class="stat-box">
+        <span>#${i + 1} ${isMe ? "(أنت)" : ""} ${f.name} (سمكة #${f.number})</span>
+        <b>${f.minutes || 0} دقيقة</b>
+      </div>
+    `;
+  }).join("");
+}
+
+function getChaseSpeedFromMinutes(mins) {
+  const m = Math.max(0, mins || 0);
+  return Math.min(5.2, 1.35 + (m / 60) * 1.45);
+}
+
+function isUserOwnFish(fish) {
+  if (!fish) return false;
+  const myNorm = normalizeUsername(myName);
+  const fNorm = normalizeUsername(fish.name);
+  if (myNorm && fNorm && myNorm === fNorm) return true;
+  if (!myNorm && myFlowerNumber > 0 && fish.number === myFlowerNumber) return true;
+  return false;
+}
+
+function drawSmoothFish(ctx, cx, cy, fish, time) {
+  const isMine = isUserOwnFish(fish);
+  const night = isNightMode();
+
+  const scale = 1.0;
+  const t = time * 0.0045 + (fish.seed || 0);
+  const tailSwing = Math.sin(t) * 7.5;
+  const finFlutter = Math.sin(t * 1.4) * 3.2;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(fish.angle || 0);
+  ctx.scale(scale, scale);
+
+  if (isMine) {
+    const pulse = 0.5 + 0.5 * Math.sin(time * 0.0035);
+    const glowStrength = night ? (18 + pulse * 8) : (12 + pulse * 5);
+    const glowAlpha = night ? (0.34 + pulse * 0.14) : (0.22 + pulse * 0.08);
+
+    const glowGrad = ctx.createRadialGradient(0, -1, 3, 0, -1, 28 + pulse * 5);
+    glowGrad.addColorStop(0, `rgba(255, 255, 255, ${glowAlpha.toFixed(3)})`);
+    glowGrad.addColorStop(0.55, `rgba(245, 248, 255, ${(glowAlpha * 0.35).toFixed(3)})`);
+    glowGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = glowGrad;
+    ctx.beginPath();
+    ctx.arc(0, -1, 28 + pulse * 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+    ctx.shadowBlur = glowStrength;
+  } else {
+    ctx.shadowColor = night ? "rgba(180, 190, 205, 0.28)" : "rgba(120, 130, 145, 0.14)";
+    ctx.shadowBlur = night ? 8 : 4;
+  }
+
+  const bodyFill = isMine ? "#ffffff" : "#08090b";
+  const finFill = isMine ? "rgba(255, 255, 255, 0.78)" : "rgba(16, 18, 22, 0.9)";
+  const edgeStroke = isMine ? "rgba(255, 255, 255, 0.95)" : "rgba(110, 118, 132, 0.55)";
+
+  ctx.fillStyle = finFill;
+  ctx.beginPath();
+  ctx.moveTo(-4, -3);
+  ctx.quadraticCurveTo(-17 - finFlutter, 2, -11, 10);
+  ctx.quadraticCurveTo(-6, 6, -4, 3);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(4, -3);
+  ctx.quadraticCurveTo(17 + finFlutter, 2, 11, 10);
+  ctx.quadraticCurveTo(6, 6, 4, 3);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 12);
+  ctx.quadraticCurveTo(tailSwing * 0.6, 21, -7 + tailSwing, 30);
+  ctx.quadraticCurveTo(tailSwing * 0.8, 25, 0, 23);
+  ctx.quadraticCurveTo(tailSwing * 0.8, 25, 7 + tailSwing, 30);
+  ctx.quadraticCurveTo(tailSwing * 0.6, 21, 0, 12);
+  ctx.fill();
+
+  ctx.fillStyle = bodyFill;
+  ctx.strokeStyle = edgeStroke;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(0, -17);
+  ctx.bezierCurveTo(9, -12, 8, 4, 0, 15);
+  ctx.bezierCurveTo(-8, 4, -9, -12, 0, -17);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = isMine ? "rgba(210, 220, 235, 0.65)" : "rgba(120, 128, 142, 0.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, -9);
+  ctx.quadraticCurveTo(tailSwing * 0.22, 2, tailSwing * 0.35, 11);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+const fogClouds = Array.from({ length: 4 }, (_, i) => ({
+  x: (i * 120) % 420,
+  y: (i * 95) % 420,
+  r: 75 + (i % 2) * 30,
+  vx: 0.12 + (i % 2) * 0.05,
+  vy: -0.04 + (i % 2) * 0.08,
+  alpha: 0.08 + (i % 2) * 0.03
+}));
+
+function drawGrayWater(ctx, time, worldW, worldH) {
+  const night = isNightMode();
+  const waterGrad = ctx.createRadialGradient(
+    worldW * 0.5, worldH * 0.5, 20,
+    worldW * 0.5, worldH * 0.5, worldW * 0.72
+  );
+  if (night) {
+    waterGrad.addColorStop(0, "#33373d");
+    waterGrad.addColorStop(0.55, "#23262b");
+    waterGrad.addColorStop(1, "#141619");
+  } else {
+    waterGrad.addColorStop(0, "#565c64");
+    waterGrad.addColorStop(0.55, "#41464d");
+    waterGrad.addColorStop(1, "#2c3036");
+  }
+  ctx.fillStyle = waterGrad;
+  ctx.fillRect(0, 0, worldW, worldH);
+
+  ctx.save();
+  for (let k = 0; k < 4; k++) {
+    const pulse = (Math.sin(time * 0.0008 + k * 1.5) + 1) * 0.5;
+    ctx.strokeStyle = night
+      ? `rgba(170, 178, 190, ${(0.03 + pulse * 0.025).toFixed(3)})`
+      : `rgba(210, 216, 224, ${(0.04 + pulse * 0.03).toFixed(3)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(worldW * 0.5, worldH * 0.5, 75 + k * 65 + pulse * 12, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawFogOverlay(ctx, worldW, worldH) {
+  const night = isNightMode();
+  ctx.save();
+  fogClouds.forEach(c => {
+    c.x += c.vx;
+    c.y += c.vy;
+    if (c.x - c.r > worldW) c.x = -c.r;
+    if (c.y - c.r > worldH) c.y = -c.r;
+    if (c.y + c.r < 0) c.y = worldH + c.r;
+
+    const a = night ? c.alpha * 0.72 : c.alpha;
+    const g = ctx.createRadialGradient(c.x, c.y, c.r * 0.1, c.x, c.y, c.r);
+    g.addColorStop(0, night ? `rgba(155, 162, 172, ${a.toFixed(3)})` : `rgba(218, 223, 230, ${a.toFixed(3)})`);
+    g.addColorStop(0.6, night ? `rgba(120, 126, 136, ${(a * 0.55).toFixed(3)})` : `rgba(185, 192, 200, ${(a * 0.55).toFixed(3)})`);
+    g.addColorStop(1, "rgba(150, 156, 165, 0)");
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
+function getLakeScaleForCount(fishCount) {
+  if (fishCount <= 1) return { worldScale: 1.0, zoom: 1.0 };
+  if (fishCount === 2) return { worldScale: 2.0, zoom: 0.78 };
+  const extra = fishCount - 2;
+  const worldScale = 2.0 + Math.log2(1 + extra) * 0.65;
+  const zoom = Math.max(0.42, 0.78 / (1 + extra * 0.08));
+  return { worldScale, zoom };
+}
+
+const bubbles = [];
+function spawnBubble(worldW, worldH, x = null, y = null) {
+  bubbles.push({
+    x: x !== null ? x : Math.random() * worldW,
+    y: y !== null ? y : worldH - 10,
+    r: 1.5 + Math.random() * 3.0,
+    vy: 0.45 + Math.random() * 0.8,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.25 + Math.random() * 0.35
+  });
+}
+
+function updateAndDrawBubbles(ctx, worldW, worldH, time) {
+  if (bubbles.length < 12 && Math.random() < 0.08) spawnBubble(worldW, worldH);
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    b.y -= b.vy;
+    b.x += Math.sin(time * 0.002 + b.phase) * 0.35;
+    if (b.y < -15) {
+      bubbles.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.globalAlpha = b.alpha;
+    ctx.strokeStyle = "#e6ebf2";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+let fingerTarget = { active: false, x: 0, y: 0, vx: 0, vy: 0, lastX: 0, lastY: 0 };
+
+function getActiveChallengeCircleFishNames() {
+  if (!activeChallenge || activeChallenge.status !== "accepted") return [];
+  const nowMs = Date.now();
+  if (activeChallenge.endsAt && nowMs >= activeChallenge.endsAt) return [];
+  const members = getChallengeParticipants(activeChallenge);
+  const responses = activeChallenge.responses || {};
+  const acceptedList = members.filter(name => {
+    if (!name) return false;
+    if (name === activeChallenge.challenger) return responses[name] !== "left";
+    return responses[name] === "accepted";
+  });
+  return acceptedList.slice(0, 100);
+}
+
+function stepFishInfinityPlay(list, baseSize, time) {
+  const { worldScale, zoom } = getLakeScaleForCount(list.length);
+  const worldW = baseSize * worldScale;
+  const worldH = baseSize * worldScale;
+
+  const activeChallengeNames = getActiveChallengeCircleFishNames();
+  const activeSet = new Set(activeChallengeNames);
+  const challengeCount = activeChallengeNames.length;
+
+  const circleCenterX = worldW * 0.5;
+  const circleCenterY = worldH * 0.5;
+  const giantCircleRadius = Math.min(
+    Math.min(worldW, worldH) * 0.42,
+    Math.max(120, 95 + challengeCount * 2.2)
+  );
+
+  list.forEach((f, idx) => {
+    if (typeof f.x !== "number" || Number.isNaN(f.x)) {
+      f.x = worldW * (0.2 + ((idx * 37) % 60) / 100);
+    }
+    if (typeof f.y !== "number" || Number.isNaN(f.y)) {
+      f.y = worldH * (0.2 + ((idx * 53) % 60) / 100);
+    }
+    if (typeof f.angle !== "number" || Number.isNaN(f.angle)) {
+      f.angle = (idx * 1.3) % (Math.PI * 2);
+    }
+    if (!f.seed) f.seed = idx * 1.7 + 1.1;
+    if (!f.turnBias) f.turnBias = (idx % 2 === 0 ? 1 : -1) * 0.008;
+
+    const isInChallenge = activeSet.has(f.name);
+
+    if (isInChallenge && challengeCount === 2) {
+      const slotIdx = activeChallengeNames.indexOf(f.name);
+      const phaseOffset = slotIdx === 0 ? 0 : Math.PI;
+      const t = time * 0.0014 + phaseOffset;
+      const ampX = Math.min(worldW * 0.28, 125);
+      const ampY = Math.min(worldH * 0.16, 68);
+
+      const nextX = circleCenterX + Math.sin(t) * ampX;
+      const nextY = circleCenterY + Math.sin(t * 2) * ampY;
+
+      const vx = nextX - f.x;
+      const vy = nextY - f.y;
+      if (Math.hypot(vx, vy) > 0.02) {
+        f.angle = Math.atan2(vx, -vy);
+      }
+      f.x = nextX;
+      f.y = nextY;
+    } else if (isInChallenge && challengeCount >= 3) {
+      const slotIdx = activeChallengeNames.indexOf(f.name);
+      const theta = (slotIdx / challengeCount) * Math.PI * 2 + time * 0.00075;
+
+      const nextX = circleCenterX + Math.cos(theta) * giantCircleRadius;
+      const nextY = circleCenterY + Math.sin(theta) * giantCircleRadius;
+
+      const vx = nextX - f.x;
+      const vy = nextY - f.y;
+      if (Math.hypot(vx, vy) > 0.02) {
+        f.angle = Math.atan2(vx, -vy);
+      }
+      f.x = nextX;
+      f.y = nextY;
+    } else {
+      const isMineFish = isUserOwnFish(f);
+      if (isMineFish && fingerTarget.active) {
+        const dx = fingerTarget.x - f.x;
+        const dy = fingerTarget.y - f.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 6) {
+          const desiredAngle = Math.atan2(dx, -dy);
+          const diff = Math.atan2(Math.sin(desiredAngle - f.angle), Math.cos(desiredAngle - f.angle));
+          f.angle += diff * 0.22;
+        }
+
+        const playSpeed = Math.min(7.5, Math.max(2.4, dist * 0.075 + getChaseSpeedFromMinutes(f.minutes || 0) * 0.75));
+        const stepDist = Math.min(dist, playSpeed);
+        const vx = Math.sin(f.angle) * stepDist;
+        const vy = -Math.cos(f.angle) * stepDist;
+        f.x = Math.max(24, Math.min(worldW - 24, f.x + vx));
+        f.y = Math.max(24, Math.min(worldH - 24, f.y + vy));
+
+        if (Math.random() < 0.14) {
+          spawnBubble(worldW, worldH, f.x, f.y);
+        }
+      } else {
+        const speed = getChaseSpeedFromMinutes(f.minutes || 0) * 0.62;
+        const waveTurn = Math.sin(time * 0.0016 + f.seed) * 0.014 + f.turnBias;
+        f.angle += waveTurn;
+
+        const margin = 36;
+        const cx = worldW * 0.5;
+        const cy = worldH * 0.5;
+        if (f.x < margin || f.x > worldW - margin || f.y < margin || f.y > worldH - margin) {
+          const toCenterAngle = Math.atan2(cx - f.x, -(cy - f.y));
+          const diff = Math.atan2(Math.sin(toCenterAngle - f.angle), Math.cos(toCenterAngle - f.angle));
+          f.angle += diff * 0.12;
+        }
+
+        const vx = Math.sin(f.angle) * speed;
+        const vy = -Math.cos(f.angle) * speed;
+        f.x = Math.max(24, Math.min(worldW - 24, f.x + vx));
+        f.y = Math.max(24, Math.min(worldH - 24, f.y + vy));
+      }
+    }
+  });
+
+  return { worldW, worldH, zoom };
+}
+
+const lakeCanvas = document.getElementById("lakeCanvas");
+const lakeCtx = lakeCanvas.getContext("2d");
+let lastState = { worldW: 420, worldH: 420, zoom: 1 };
+
+function clientToWorld(clientX, clientY) {
+  const rect = lakeCanvas.getBoundingClientRect();
+  const cx = (clientX - rect.left) * (lakeCanvas.width / rect.width);
+  const cy = (clientY - rect.top) * (lakeCanvas.height / rect.height);
+  const { worldW, worldH, zoom } = lastState;
+  const wx = (cx - (lakeCanvas.width - worldW * zoom) / 2) / zoom;
+  const wy = (cy - (lakeCanvas.height - worldH * zoom) / 2) / zoom;
+  return { wx, wy };
+}
+
+lakeCanvas.addEventListener("pointerdown", (e) => {
+  if (fishes.length === 0) return;
+  try { lakeCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+  const { wx, wy } = clientToWorld(e.clientX, e.clientY);
+  fingerTarget = { active: true, x: wx, y: wy, vx: 0, vy: 0, lastX: wx, lastY: wy };
+
+  const mine = fishes.find(f => isUserOwnFish(f));
+  if (mine) {
+    if (!getActiveChallengeCircleFishNames().includes(mine.name)) {
+      const dx = wx - mine.x;
+      const dy = wy - mine.y;
+      if (Math.hypot(dx, dy) > 4) {
+        mine.angle = Math.atan2(dx, -dy);
+      }
+    }
+    spawnBubble(lastState.worldW || 420, lastState.worldH || 420, mine.x, mine.y);
+    spawnBubble(lastState.worldW || 420, lastState.worldH || 420, wx, wy);
+  }
+
+  let closest = null;
+  let minD = 42;
+  fishes.forEach(f => {
+    const d = Math.hypot(f.x - wx, f.y - wy);
+    if (d < minD) {
+      minD = d;
+      closest = f;
+    }
+  });
+  const infoBox = document.getElementById("flowerInfo");
+  if (closest) {
+    infoBox.style.display = "flex";
+    infoBox.innerHTML = `<span>${closest.name} (#${closest.number})</span><b>${closest.minutes || 0} دقيقة</b>`;
+  } else {
+    infoBox.style.display = "none";
+  }
+});
+
+lakeCanvas.addEventListener("pointermove", (e) => {
+  if (!fingerTarget.active) return;
+  const { wx, wy } = clientToWorld(e.clientX, e.clientY);
+  fingerTarget.vx = wx - fingerTarget.lastX;
+  fingerTarget.vy = wy - fingerTarget.lastY;
+  fingerTarget.lastX = wx;
+  fingerTarget.lastY = wy;
+  fingerTarget.x = wx;
+  fingerTarget.y = wy;
+  if (Math.hypot(fingerTarget.vx, fingerTarget.vy) > 10 && Math.random() < 0.35) {
+    spawnBubble(lastState.worldW || 420, lastState.worldH || 420, wx, wy);
+  }
+});
+
+function releaseFinger() {
+  fingerTarget.active = false;
+  if (myName) {
+    const mine = fishes.find(f => f.name === myName);
+    if (mine) syncFishToFirebase(mine);
+  }
+}
+
+lakeCanvas.addEventListener("pointerup", releaseFinger);
+lakeCanvas.addEventListener("pointercancel", releaseFinger);
+
+setInterval(() => {
+  if (!myName || !db) return;
+  const mine = fishes.find((f) => f.name === myName);
+  if (!mine) return;
+  const key = mine.key || makeFishKey(mine.name);
+  update(ref(db, `daee/lake/fishes/${key}`), {
+    x: Number((mine.x ?? 210).toFixed(2)),
+    y: Number((mine.y ?? 210).toFixed(2)),
+    angle: Number((mine.angle ?? 0).toFixed(4))
+  }).catch(() => {});
+}, 2200);
+
+function animateLake(time) {
+  const state = stepFishInfinityPlay(fishes, 420, time);
+  lastState = state;
+
+  const zoomEl = document.getElementById("zoomText");
+  if (zoomEl) zoomEl.innerText = Math.round(state.zoom * 100) + "%";
+
+  lakeCtx.clearRect(0, 0, lakeCanvas.width, lakeCanvas.height);
+  lakeCtx.save();
+
+  const viewW = state.worldW * state.zoom;
+  const viewH = state.worldH * state.zoom;
+  lakeCtx.translate((lakeCanvas.width - viewW) / 2, (lakeCanvas.height - viewH) / 2);
+  lakeCtx.scale(state.zoom, state.zoom);
+
+  drawGrayWater(lakeCtx, time, state.worldW, state.worldH);
+  updateAndDrawBubbles(lakeCtx, state.worldW, state.worldH, time);
+
+  if (fingerTarget.active) {
+    lakeCtx.save();
+    lakeCtx.strokeStyle = "rgba(255,255,255,0.45)";
+    lakeCtx.lineWidth = 1.4;
+    lakeCtx.beginPath();
+    lakeCtx.arc(fingerTarget.x, fingerTarget.y, 10, 0, Math.PI * 2);
+    lakeCtx.stroke();
+    lakeCtx.restore();
+  }
+
+  fishes.forEach(f => drawSmoothFish(lakeCtx, f.x, f.y, f, time));
+  drawFogOverlay(lakeCtx, state.worldW, state.worldH);
+
+  lakeCtx.restore();
+  requestAnimationFrame(animateLake);
+}
+
+Object.assign(window, {
+  toggleSettings,
+  askLogoutAccount,
+  confirmLogoutAccount,
+  exitApplication,
+  loginAs,
+  show,
+  goToLake,
+  goToTimer,
+  toggleControlDrawer,
+  updateStudentStage,
+  enterLake,
+  startTimer,
+  pauseTimer,
+  resetTimer,
+  setCustomTimerDuration,
+  sendFishChallenge,
+  respondToChallenge,
+  leaveChallenge,
+  closeChallengeBanner
+});
+
+["nameInput", "stageStartInput"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        enterLake();
+      }
+    });
+  }
+});
+
+try {
+  const savedCh = localStorage.getItem("daee_active_challenge_v1");
+  if (savedCh && myName) {
+    const parsedCh = JSON.parse(savedCh);
+    if (parsedCh && parsedCh.status !== "closed") {
+      activeChallenge = parsedCh;
+      syncActiveChallengeElapsedMinutes();
+      renderChallengeBox();
+    }
+  }
+} catch (e) {}
+
+if (myName) {
+  document.getElementById("startScreen").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+  document.getElementById("bottomNav").style.display = "flex";
+  updateUI();
+  refreshChallengeOpponentOptions();
+}
+
+restoreTimerState();
+initFirebaseAsync();
+
+setInterval(() => {
+  syncActiveChallengeElapsedMinutes();
+  if (timerInterval && timerEndTimestamp) {
+    persistTimerState();
+  }
+}, 5000);
+
+window.addEventListener("beforeunload", () => {
+  if (timerEndTimestamp) {
+    timerSeconds = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    awardElapsedStudyMinutes(timerSeconds);
+  }
+  syncActiveChallengeElapsedMinutes();
+  persistTimerState();
+  saveAll();
+});
+
+requestAnimationFrame(animateLake);
+</script>
+</body>
+</html>

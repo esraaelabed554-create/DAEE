@@ -1,0 +1,31 @@
+{
+  "name": "ضي — Daee",
+  "short_name": "ضي",
+  "description": "خليك ضي مش غسق في عين نفسك",
+  "start_url": "/DAEE/",
+  "scope": "/DAEE/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/DAEE/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/DAEE/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/DAEE/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

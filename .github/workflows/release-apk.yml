@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "Release tag (e.g. v1.0.2)"
         required: true
-        default: "v1.0.0"
+        default: "v1.0.2"
 
 permissions:
   contents: write
@@ -91,9 +91,22 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          JAVA_HOME: ${{ env.JAVA_HOME_17_X64 }}
         run: |
+          mkdir -p "$HOME/.bubblewrap"
+          JAVA_PATH=$(dirname $(dirname $(readlink -f $(which java))))
+          SDK_DIR="$HOME/android-sdk"
+          mkdir -p "$SDK_DIR"
+
+          cat > "$HOME/.bubblewrap/config.json" <<EOF
+          {
+            "jdkPath": "$JAVA_PATH",
+            "androidSdkPath": "$SDK_DIR"
+          }
+          EOF
+
           cd android-twa/work
-          bubblewrap build --skipPwaValidation
+          printf "n\ny\ny\n" | bubblewrap build --skipPwaValidation
           find . -name "*release*.apk" -exec cp {} ../DAEE-release.apk \;
           ls -lh ../DAEE-release.apk
 

@@ -1,0 +1,22 @@
+name: Generate Keystore Once
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Keystore and convert to Base64
+        run: |
+          keytool -genkeypair -v \
+            -keystore daee-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias daee-key \
+            -storepass "daee_lake14_9" \
+            -keypass "daee_lake14_9" \
+            -dname "CN=DAEE, OU=Student, O=DAEE, L=Cairo, S=Cairo, C=EG"
+
+          echo "=== COPY THIS BASE64 ==="
+          base64 -w 0 daee-release.jks
+          echo ""

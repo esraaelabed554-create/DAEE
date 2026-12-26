@@ -41,25 +41,41 @@ jobs:
           echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > android-twa/daee-release.jks
           ls -lh android-twa/daee-release.jks
 
-      - name: Initialize TWA project
+      - name: Initialize or fallback twa-manifest.json
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           mkdir -p android-twa/work
           cd android-twa/work
           bubblewrap init --manifest=https://esraaelabed554-create.github.io/DAEE/manifest.json --yes || true
 
-      - name: Configure signing in twa-manifest.json
-        env:
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        run: |
-          cd android-twa/work
           node -e '
             const fs = require("fs");
             const path = "twa-manifest.json";
-            if (!fs.existsSync(path)) {
-              console.error("twa-manifest.json not found - verify manifest.json URL");
-              process.exit(1);
+            let m;
+            if (fs.existsSync(path)) {
+              m = JSON.parse(fs.readFileSync(path, "utf8"));
+            } else {
+              m = {
+                packageId: "io.github.esraaelabed554_create.daee",
+                host: "esraaelabed554-create.github.io",
+                name: "ضي",
+                launcherName: "ضي",
+                display: "standalone",
+                themeColor: "#000000",
+                navigationColor: "#000000",
+                backgroundColor: "#000000",
+                startUrl: "/DAEE/",
+                iconUrl: "https://esraaelabed554-create.github.io/DAEE/icon-512.png",
+                maskableIconUrl: "https://esraaelabed554-create.github.io/DAEE/icon-512.png",
+                shortcuts: [],
+                generatorApp: "bubblewrap-cli",
+                webManifestUrl: "https://esraaelabed554-create.github.io/DAEE/manifest.json",
+                fallbackType: "customtabs",
+                enableNotifications: false,
+                orientation: "portrait"
+              };
             }
-            const m = JSON.parse(fs.readFileSync(path, "utf8"));
             m.packageId = "io.github.esraaelabed554_create.daee";
             m.name = "ضي";
             m.launcherName = "ضي";
@@ -68,6 +84,7 @@ jobs:
               alias: process.env.KEY_ALIAS
             };
             fs.writeFileSync(path, JSON.stringify(m, null, 2));
+            console.log("Wrote twa-manifest.json");
           '
 
       - name: Build signed release APK

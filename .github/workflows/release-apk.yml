@@ -1,22 +1,94 @@
-name: Generate Keystore Once
+name: Build and Release Signed DAEE APK
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
 
 jobs:
-  generate:
+  build-apk:
     runs-on: ubuntu-latest
-    steps:
-      - name: Create Keystore and convert to Base64
-        run: |
-          keytool -genkeypair -v \
-            -keystore daee-release.jks \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias daee-key \
-            -storepass "daee_lake14_9" \
-            -keypass "daee_lake14_9" \
-            -dname "CN=DAEE, OU=Student, O=DAEE, L=Cairo, S=Cairo, C=EG"
 
-          echo "=== COPY THIS BASE64 ==="
-          base64 -w 0 daee-release.jks
-          echo ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p android-twa
+          echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > android-twa/daee-release.jks
+          ls -lh android-twa/daee-release.jks
+
+      - name: Initialize TWA project
+        run: |
+          mkdir -p android-twa/work
+          cd android-twa/work
+          bubblewrap init --manifest=https://esraaelabed554-create.github.io/DAEE/manifest.json --yes || true
+
+      - name: Configure signing in twa-manifest.json
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          cd android-twa/work
+          node -e '
+            const fs = require("fs");
+            const path = "twa-manifest.json";
+            if (!fs.existsSync(path)) {
+              console.error("twa-manifest.json not found - verify manifest.json URL");
+              process.exit(1);
+            }
+            const m = JSON.parse(fs.readFileSync(path, "utf8"));
+            m.packageId = "io.github.esraaelabed554_create.daee";
+            m.name = "ضي";
+            m.launcherName = "ضي";
+            m.signingKey = {
+              path: "../daee-release.jks",
+              alias: process.env.KEY_ALIAS
+            };
+            fs.writeFileSync(path, JSON.stringify(m, null, 2));
+          '
+
+      - name: Build signed release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cd android-twa/work
+          bubblewrap build --skipPwaValidation
+          find . -name "*release*.apk" -exec cp {} ../DAEE-release.apk \;
+          ls -lh ../DAEE-release.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAEE-release-apk
+          path: android-twa/DAEE-release.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: "DAEE ${{ inputs.tag }}"
+          files: android-twa/DAEE-release.apk

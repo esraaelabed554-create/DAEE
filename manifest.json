@@ -1,17 +1,27 @@
 {
-  "name": "ضي - Daee",
+  "name": "ضي — Daee",
   "short_name": "ضي",
-  "description": "تطبيق مذاكرة تفاعلي لمتابعة الدقائق والبحيرة الرقمية.",
-  "start_url": "./",
+  "description": "سمكتك في البحيرة وملفك للمذاكرة",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
       "src": "./1798232551924.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./1798232551924.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
